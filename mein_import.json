@@ -1,0 +1,28 @@
+[
+  {
+    "id": "q51",
+    "frage": "Was ist eine Bilanz?",
+    "antworten": {
+      "a": "Eine Gegenüberstellung von Vermögen (Aktiva) und Kapital (Passiva).",
+      "b": "Eine Liste aller Einnahmen und Ausgaben eines Monats.",
+      "c": "Der Plan, wie viel Geld nächstes Jahr ausgegeben wird."
+    },
+    "richtige_antwort": "a",
+    "erklaerung_kurz": "Aktiva (Vermögen) = Passiva (Kapital).",
+    "erklaerung_ausfuehrlich": "Die Bilanz ist eine Momentaufnahme des Vermögens und der Schulden eines Unternehmens zu einem bestimmten Stichtag. Sie zeigt, wofür Geld verwendet wurde (Aktiva) und woher es kam (Passiva).",
+    "beispiel": "Aktiva: Gebäude, Maschinen, Bankguthaben. Passiva: Eigenkapital, Bankkredite."
+  },
+  {
+    "id": "q52",
+    "frage": "Welche dieser Kosten sind typische Fixkosten?",
+    "antworten": {
+      "a": "Materialkosten für die Produktion.",
+      "b": "Gehälter der Verwaltung und Miete für die Halle.",
+      "c": "Stromkosten für eine Maschine, die pro Stück bezahlt wird."
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Fixkosten fallen unabhängig von der Produktionsmenge an.",
+    "erklaerung_ausfuehrlich": "Variable Kosten (wie Material) ändern sich mit der Produktionsmenge. Fixkosten (wie Miete) bleiben gleich, egal ob 0 oder 1000 Stück produziert werden.",
+    "beispiel": "Die Miete für die Bäckerei muss jeden Monat bezahlt werden, unabhängig davon, wie viele Brote verkauft wurden."
+  }
+]

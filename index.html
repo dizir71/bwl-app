@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BWL-Quiz Webapp</title>
+<style>
+  :root { --bg:#0f172a; --card:#111827; --txt:#e5e7eb; --muted:#9ca3af; --accent:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+  *{box-sizing:border-box} body{margin:0;background:linear-gradient(180deg,#0b1220,#0f172a);color:var(--txt);font:16px/1.5 system-ui,Segoe UI,Roboto,Inter,sans-serif}
+  .wrap{max-width:980px;margin:24px auto;padding:16px}
+  .bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .pill{background:#1f2937;color:var(--muted);border:1px solid #334155;border-radius:999px;padding:6px 10px;font-size:12px}
+  .btn{appearance:none;border:1px solid #334155;background:#0b1220;color:#fff;border-radius:10px;padding:10px 14px;cursor:pointer}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .btn.secondary{background:var(--card);border-color:#334155} 
+  .btn.danger{background:var(--card);border-color:var(--bad);color:var(--bad)}
+  .card{background:var(--card);border:1px solid #1f2937;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgb(0 0 0/.35)}
+  .qtxt{font-size:20px;font-weight:700;margin:4px 0 12px}
+  .answers{display:grid;gap:8px}
+  .opt{display:flex;gap:10px;align-items:start;border:1px solid #334155;border-radius:12px;padding:12px;background:#0b1220;color:#fff;cursor:pointer;transition:background .2s ease}
+  .opt:hover{background:#1e293b}
+  .opt.correct{border-color:#16a3a;background:rgba(34,197,94,0.25)}
+  .opt.wrong{border-color:#b91c1c;background:rgba(239,68,68,0.25)}
+  .opt span{color:#fff}
+  .explain{margin-top:10px;color:#cbd5e1}
+  .explain strong{color:#fff}
+  .grid{display:grid;gap:12px}
+  .muted{color:var(--muted)}
+  .footer{margin-top:16px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+  .tag{background:#0b1220;border:1px solid #334155;color:#cbd5e1;border-radius:8px;padding:6px 8px;font-size:12px}
+  .list{display:grid;gap:8px}
+  .badge{display:inline-block;padding:4px 8px;border-radius:8px;border:1px solid #334155}
+  .good{color:#16a3a;border-color:#16a3a}
+  .ok{color:#f59e0b;border-color:#f59e0b}
+  .bad{color:#ef4444;border-color:#ef4444}
+  .history-box { margin-top: 24px; padding-top: 16px; border-top: 1px solid #334155; }
+  .history-box h3 { margin: 0 0 12px; }
+  .history-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .history-item { background: #0b1220; border: 1px solid #1f2937; border-radius: 8px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; }
+  .history-item span { font-size: 14px; color: var(--muted); }
+  .history-item strong { font-size: 15px; }
+  .history-vgood { color: var(--accent); font-weight: bold; border-left: 4px solid var(--accent); }
+  .history-good { color: var(--accent); font-weight: bold; }
+  .history-ok { color: var(--warn); }
+  .history-bad { color: var(--bad); }
+  .history-summary { margin-top: 16px; padding: 12px; background: #0b1220; border-radius: 8px; border: 1px solid #334155; display: flex; justify-content: space-between; font-weight: bold; }
+  #app-actions { margin-top: 16px; }
+  
+  /* NEU: Styling für das einklappbare Menü */
+  summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--muted);
+    transition: color .2s ease;
+  }
+  summary:hover {
+    color: var(--txt);
+  }
+  details[open] summary {
+    margin-bottom: 12px;
+  }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="pill" id="diag" style="display:none"></div>
+    <div class="pill" id="count">0 Fragen geladen</div>
+  </div>
+
+  <div class="card" id="intro">
+    <h1 style="margin:0 0 8px">BWL-Quiz</h1>
+    <p class="muted">Pro Durchlauf 12 zufällige Fragen. Nach jeder Antwort: richtige Lösung mit Erklärung und Beispiel. Automatisch weiter nach 10 s oder per „Weiter“.</p>
+    <div class="grid">
+      <button class="btn" id="startBtn" disabled>Start</button>
+      <div id="historyInfo"></div>
+    </div>
+  </div>
+
+  <div class="card" id="stage" style="display:none"></div>
+  <div class="card" id="result" style="display:none"></div>
+
+  <div class="card" id="app-actions">
+    <details>
+      <summary>App-Verwaltung (Import/Export/Reset)</summary>
+      <div class="grid">
+          <p class="muted" style="margin:0;">
+            Hier können fortgeschrittene Aktionen ausgeführt werden:<br>
+            • <b>Importieren:</b> Fügt neue Fragen aus einer `.json`-Datei zum Pool hinzu.<br>
+            • <b>Exportieren:</b> Speichert alle aktuell geladenen Fragen als Backup-Datei.<br>
+            • <b>Löschen:</b> Setzt den Lernfortschritt (Bisherige Tests) zurück.
+          </p>
+          <button class="btn secondary" id="importBtn">Fragen aus JSON importieren</button> 
+          <button class="btn secondary" id="exportBtn">Alle Fragen exportieren</button> 
+          <button class="btn danger" id="resetHistoryBtn">Verlauf löschen</button> 
+      </div>
+    </details>
+  </div>
+
+</div>
+
+<script id="questions-json" type="application/json">
+[
+  {"id":"u1","frage":"Welcher Ablauf beschreibt den Grundkreislauf eines Unternehmens am treffendsten?","antworten":{"a":"Arbeit → Produkt/Dienstleistung → Kauf durch Kunden → Geld zurück zur Firma","b":"Geld → Kunden → Mitarbeiter → Maschinen","c":"Idee → Werbung → Logo → Farbe"},"richtige_antwort":"a","erklaerung_kurz":"Unternehmen schaffen Nutzen, Kunden bezahlen dafür, die Einnahmen finanzieren Kosten und Innovation.","erklaerung_ausfuehrlich":"Leistungserstellung erzeugt Wert. Zahlungsströme schließen den Kreislauf: Umsätze decken Löhne, Material, Miete und erlauben Investitionen in Qualität und neue Produkte.","beispiel":"Bäckerei backt Brot → Kunden kaufen → Einnahmen zahlen Löhne und Mehl → neue Brote."},
+  {"id":"u2","frage":"Was beschreibt eine Vision?","antworten":{"a":"Kurzfristiger Tagesplan","b":"Zukunftsbild, wohin die Organisation will","c":"Regel für die Schichtplanung"},"richtige_antwort":"b","erklaerung_kurz":"Vision = langfristiges Zukunftsbild.","erklaerung_ausfuehrlich":"Vision gibt Richtung, inspiriert und bündelt Entscheidungen. Mission erklärt den Zweck, Werte beschreiben Verhalten.","beispiel":"Bestes Eis der Stadt in 5 Jahren."},
+  {"id":"u3","frage":"Welche Gruppe gehört zu PESTEL (externe Faktoren)?","antworten":{"a":"Politik, Wirtschaft, Soziales, Technik, Umwelt, Recht","b":"Produktion, Einkauf, Lager, Vertrieb","c":"Logo, Farben, Schriften"},"richtige_antwort":"a","erklaerung_kurz":"PESTEL bündelt externe Umfeldfaktoren.","erklaerung_ausfuehrlich":"Regelmäßige Umweltanalyse zeigt Chancen/Risiken, z. B. neue Gesetze, soziale Trends oder Technologien.","beispiel":"Mindestlohn (Recht), Inflation (Wirtschaft), App-Trend (Technik)."},
+  {"id":"u4","frage":"Welche Reihenfolge passt zur Unternehmens-Pyramide?","antworten":{"a":"Umsetzung → Planung → Richtung","b":"Richtung → Planung → Umsetzung","c":"Planung → Umsetzung → Richtung"},"richtige_antwort":"b","erklaerung_kurz":"Top definiert Richtung, Mitte plant, Basis setzt um.","erklaerung_ausfuehrlich":"Rückkopplung ist wichtig: Erfahrungen aus der Umsetzung verbessern Planung und Strategie.","beispiel":"Oben Fernrohr, Mitte Klemmbrett, unten Werkzeug."},
+  {"id":"u5","frage":"Wofür steht das T in SMART?","antworten":{"a":"Teuer","b":"Terminiert / Time-bound","c":"Technisch"},"richtige_antwort":"b","erklaerung_kurz":"SMART verlangt eine Zeitvorgabe.","erklaerung_ausfuehrlich":"SMART: Spezifisch, Messbar, Attraktiv/Achievable, Realistisch/Relevant, Terminiert/Time-bound.","beispiel":"Klares Zeitlimit: bis 30.09."},
+  {"id":"u6","frage":"Welche Formulierung ist SMART?","antworten":{"a":"Wir wollen mehr verkaufen.","b":"Bis Ende Q3 1.000 Kugeln Erdbeer-Eis verkaufen.","c":"Gutes Wachstum erreichen."},"richtige_antwort":"b","erklaerung_kurz":"Spezifisch, messbar, terminiert.","erklaerung_ausfuehrlich":"Ohne Menge und Datum fehlt Überprüfbarkeit. SMART schafft Klarheit und Fokus.","beispiel":"Zahl + Zeitpunkt = messbar und terminiert."},
+  {"id":"u7","frage":"Welche Option beschreibt Marktentwicklung?","antworten":{"a":"Mehr vom gleichen Produkt an bestehende Kunden verkaufen.","b":"Bestehendes Produkt in neuen Regionen anbieten.","c":"Ganz neue Produkte für neue Zielgruppen entwickeln."},"richtige_antwort":"b","erklaerung_kurz":"Marktentwicklung = bestehendes Produkt, neuer Markt.","erklaerung_ausfuehrlich":"Risiko: neue Kundengewohnheiten und Konkurrenz vor Ort; Chance: zusätzliche Umsätze ohne Produktänderung.","beispiel":"Eisstand in neuer Stadt."},
+  {"id":"u8","frage":"Welche Zuordnung passt zur Ansoff-Matrix?","antworten":{"a":"Produktentwicklung = neues Produkt für bestehenden Markt","b":"Diversifikation = bestehendes Produkt im bestehenden Markt","c":"Marktdurchdringung = neues Produkt im neuen Markt"},"richtige_antwort":"a","erklaerung_kurz":"Produktentwicklung ändert das Produkt, nicht den Markt.","erklaerung_ausfuehrlich":"Ansoff: Durchdringung (alt/alt), Marktentwicklung (alt/neu), Produktentwicklung (neu/alt), Diversifikation (neu/neu).","beispiel":"Neue Sorte für Stammkunden."},
+  {"id":"u9","frage":"Welche Aussage zur Diversifikation trifft zu?","antworten":{"a":"Geringstes Risiko aller Strategien.","b":"Höchstes Risiko, da Produkt und Markt neu sind.","c":"Nur Produkt ist neu."},"richtige_antwort":"b","erklaerung_kurz":"Neu/Neu ist risikoreich.","erklaerung_ausfuehrlich":"Synergien, Kompetenzen und Kapitalbedarf prüfen; kleine Tests vor großem Rollout.","beispiel":"Neues Angebot, neue Zielgruppe."},
+  {"id":"u10","frage":"Welche Maßnahme ist Marktdurchdringung?","antworten":{"a":"Rabattaktion für Stammkunden","b":"Eröffnung in einem anderen Land","c":"Neues Produktsegment"},"richtige_antwort":"a","erklaerung_kurz":"Durchdringung verstärkt Absatz im aktuellen Markt.","erklaerung_ausfuehrlich":"Hebel: Preis, Promotion, Distribution, Servicequalität.","beispiel":"Mehr Absatz im bestehenden Markt durch Rabattaktion."},
+  {"id":"u11","frage":"Was ist ein typisches Risiko der Marktentwicklung?","antworten":{"a":"Kannibalisierung bestehender Kunden in gleicher Stadt","b":"Unkenntnis lokaler Vorlieben am neuen Ort","c":"Komplexere Produktion im Stammprodukt"},"richtige_antwort":"b","erklaerung_kurz":"Neuer Markt bringt kulturelle und regulatorische Unschärfen.","erklaerung_ausfuehrlich":"Marktforschung, Pilottests und lokale Partner vermindern Risiko.","beispiel":"Neuer Markt, unklare Nachfrage."},
+  {"id":"u12","frage":"Welche Aussage zu Produktentwicklung stimmt?","antworten":{"a":"Gleiches Produkt, gleicher Markt","b":"Neues Produkt, gleicher Markt","c":"Neuer Markt, gleiches Produkt"},"richtige_antwort":"b","erklaerung_kurz":"Produktinnovation für bekannte Kunden.","erklaerung_ausfuehrlich":"Bestehende Marke hilft beim Launch; Produktions- und Qualitätsrisiken beachten.","beispiel":"Neue Sorte für Stammkunden."},
+  {"id":"u13","frage":"Was stärkt eine konstruktive Unternehmenskultur?","antworten":{"a":"Transparenz und Hilfe im Team","b":"Nur Einzelarbeit ohne Austausch","c":"Geheimhaltung intern"},"richtige_antwort":"a","erklaerung_kurz":"Geteilte Werte steuern Verhalten und Entscheidungen.","erklaerung_ausfuehrlich":"Rituale, Feedback und Vorbildfunktion des Managements prägen Kultur.","beispiel":"Wissen teilen, Vertretung organisieren."},
+  {"id":"u14","frage":"Welche Regel zählt NICHT zu den vier Grundsätzen der Kommunikation?","antworten":{"a":"Klarheit","b":"Regelmäßigkeit","c":"Lautstärke"},"richtige_antwort":"c","erklaerung_kurz":"Klarheit, Offenheit, Regelmäßigkeit, Empathie sind zentral.","erklaerung_ausfuehrlich":"Lautstärke ist kein Qualitätsmerkmal guter Kommunikation.","beispiel":"Vier Sprechblasen: Lampe, Auge, Brief, Herz."},
+  {"id":"u15","frage":"Warum sind Rückpfeile in der Pyramiden-Grafik wichtig?","antworten":{"a":"Weil Entscheidungen nur unten getroffen werden","b":"Weil Feedback aus der Umsetzung Planung und Richtung verbessert","c":"Weil der Plan sonst zu lang wäre"},"richtige_antwort":"b","erklaerung_kurz":"Rückkopplung verhindert Fehlsteuerung.","erklaerung_ausfuehrlich":"Lernschleifen sichern Anpassungsfähigkeit und Qualität.","beispiel":"Erfahrungen fließen zurück.", "grafik": { "template": "kultur_v1" }},
+  {"id":"u16","frage":"Welche Formulierung fördert Klarheit in der Kommunikation?","antworten":{"a":"Macht das mal irgendwie bald.","b":"Bis Freitag 15 Uhr 200 Portionen vorbereiten.","c":"Vielleicht später mehr."},"richtige_antwort":"b","erklaerung_kurz":"Konkrete Zeit- und Mengenvorgaben reduzieren Missverständnisse.","erklaerung_ausfuehrlich":"Klarheit spart Zeit, vermeidet Nacharbeit und Konflikte.","beispiel":"Konkret, prüfbar."},
+  {"id":"u17","frage":"Welche Reihenfolge bildet einen Verbesserungszyklus?","antworten":{"a":"Planen → Handeln → Prüfen → Verbessern","b":"Verbessern → Prüfen → Handeln → Planen","c":"Planen → Prüfen → Handeln → Verbessern"},"richtige_antwort":"a","erklaerung_kurz":"PDCA sorgt für kontinuierliche Verbesserung.","erklaerung_ausfuehrlich":"Iterativ anwenden, kleine Experimente, Metriken verfolgen.","beispiel":"PDCA-Logik."},
+  {"id":"u18","frage":"Wozu dient eine SWOT-Analyse?","antworten":{"a":"Interne Stärken/Schwächen und externe Chancen/Risiken erkennen","b":"Nur Budgetplanung","c":"Nur Logo-Design"},"richtige_antwort":"a","erklaerung_kurz":"SWOT verknüpft Innen- und Außenperspektive.","erklaerung_ausfuehrlich":"Ableitung von Stoßrichtungen: S-O, W-O, S-T, W-T.","beispiel":"Produktqualität vs. Konkurrenztrend."},
+  {"id":"u19","frage":"Welche Aussage zur BCG-Matrix stimmt?","antworten":{"a":"Cashcows haben hohen Anteil in reifen Märkten","b":"Stars haben niedrigen Anteil in hohem Wachstum","c":"Dogs sind die ertragreichsten Einheiten"},"richtige_antwort":"a","erklaerung_kurz":"BCG ordnet nach Marktanteil und Marktwachstum.","erklaerung_ausfuehrlich":"Cashcows finanzieren andere Einheiten; Stars können später Cashcows werden.","beispiel":"Hohe Cashflows."},
+  {"id":"u20","frage":"Welche Kraft gehört zu Porters Five Forces?","antworten":{"a":"Bargaining Power of Suppliers","b":"Interne Prozessqualität","c":"Farbwahl im Logo"},"richtige_antwort":"a","erklaerung_kurz":"Fünf Kräfte bestimmen Branchenattraktivität.","erklaerung_ausfuehrlich":"Weitere Kräfte: Käufermacht, Bedrohung durch neue Anbieter/Substitute, Rivalität.","beispiel":"Lieferantenmacht."},
+  {"id":"u21","frage":"Welche Strategie passt zu hoher Rivalität und hoher Käufermacht?","antworten":{"a":"Kostenführerschaft oder deutliche Differenzierung","b":"Logo wechseln","c":"Zufällig handeln"},"richtige_antwort":"a","erklaerung_kurz":"Intensive Konkurrenz verlangt klare Positionierung.","erklaerung_ausfuehrlich":"Operative Exzellenz und Markenwert erhöhen Widerstandskraft.","beispiel":"Preisvorteile oder Einzigartigkeit."},
+  {"id":"u22","frage":"Welche Maßnahme ist typisch für Differenzierung?","antworten":{"a":"Standardisieren und billiger anbieten","b":"Besonderes Design und Servicequalität","c":"Weniger Features als alle anderen"},"richtige_antwort":"b","erklaerung_kurz":"Differenzierung basiert auf wahrgenommener Einzigartigkeit.","erklaerung_ausfuehrlich":"Beispiele: Bio-Zutaten, individuelles Topping, schneller Support.","beispiel":"Einzigartigkeit rechtfertigt Preis."},
+  {"id":"u23","frage":"Welche Portfolio-Entscheidung passt zu einem Question Mark?","antworten":{"a":"Gezielt investieren oder aussteigen","b":"Ausschlachten","c":"Immer beibehalten"},"richtige_antwort":"a","erklaerung_kurz":"Question Marks brauchen strategische Weichenstellung.","erklaerung_ausfuehrlich":"Analyse von Marktlogik, Differenzierung und Kapitalbedarf.","beispiel":"Unklarer Anteil bei hohem Wachstum."},
+  {"id":"u24","frage":"Welche Komponente fehlt in 'Wir verkaufen mehr Eis.'?","antworten":{"a":"Messbarkeit und Zeitpunkt","b":"Logo-Farbe","c":"Produktname"},"richtige_antwort":"a","erklaerung_kurz":"Ohne Menge/Zeit keine Prüfung möglich.","erklaerung_ausfuehrlich":"SMART schafft Nachvollziehbarkeit und Lernchancen.","beispiel":"Keine Zahl, kein Datum."},
+  {"id":"u25","frage":"Welche Kennzahl misst Absatzmenge direkt?","antworten":{"a":"Stückzahl pro Woche","b":"Conversion-Rate","c":"Markenbekanntheit"},"richtige_antwort":"a","erklaerung_kurz":"Für Zielprüfung geeignete Messgröße wählen.","erklaerung_ausfuehrlich":"Danach Ursachen mit weiteren Kennzahlen untersuchen.","beispiel":"Direkte Menge."},
+  {"id":"u26","frage":"Welche Zielformulierung ist realistisch?","antworten":{"a":"Morgen 10.000 Portionen ohne Personalaufstockung","b":"Bis Monatsende +15% Absatz bei verlängerter Öffnungszeit","c":"Unendlich viel verkaufen"},"richtige_antwort":"b","erklaerung_kurz":"Realismus bindet Ressourcen und Kapazitäten ein.","erklaerung_ausfuehrlich":"Planung berücksichtigt Personal, Material, Nachfrage.","beispiel":"Begründbare Maßnahme."},
+  {"id":"u27","frage":"Welche Aussage zu OKR passt?","antworten":{"a":"Objectives sind inspirierende Ziele; Key Results messbare Ergebnisse","b":"Objectives sind Zahlen; Key Results sind Slogans","c":"OKR ersetzt Kommunikation"},"richtige_antwort":"a","erklaerung_kurz":"OKR verbindet Sinn mit Messbarkeit.","erklaerung_ausfuehrlich":"Quartalsweise Taktung, Transparenz und Fokus fördern Ausrichtung.","beispiel":"OKR-Logik."},
+  {"id":"u28","frage":"Welche Maßnahme erhöht Messbarkeit eines Ziels?","antworten":{"a":"Zeitpunkt, Mengenangabe, klare Definition","b":"Schöneres Logo","c":"Allgemeine Motivation"},"richtige_antwort":"a","erklaerung_kurz":"Ziele ohne Kennzahlen bleiben Wunschlisten.","erklaerung_ausfuehrlich":"Messbare Ziele erleichtern PDCA und Priorisierung.","beispiel":"Operationalisierung."},
+  {"id":"u29","frage":"Welche Aussage zu PDCA ist korrekt?","antworten":{"a":"Ein einmaliger Schrittplan","b":"Ein wiederholter Zyklus zur Verbesserung","c":"Nur für Fabriken geeignet"},"richtige_antwort":"b","erklaerung_kurz":"PDCA wird wiederholt, um stetig besser zu werden.","erklaerung_ausfuehrlich":"Kleine Experimente, Metriken, Retrospektiven.","beispiel":"Kontinuierlich."},
+  {"id":"u30","frage":"Was ist ein sinnvolles Check im PDCA?","antworten":{"a":"Ergebnis messen und mit Ziel vergleichen","b":"Plan ignorieren","c":"Nur Gefühl zählen lassen"},"richtige_antwort":"a","erklaerung_kurz":"Check prüft Wirkung objektiv.","erklaerung_ausfuehrlich":"Ohne Messung keine fundierte Entscheidung für Act/Adjust.","beispiel":"Soll-Ist-Vergleich."},
+  {"id":"u31","frage":"Welche Rolle hat Act/Adjust?","antworten":{"a":"Erkenntnisse anwenden und Standard anpassen","b":"Nichts tun","c":"Ziele löschen"},"richtige_antwort":"a","erklaerung_kurz":"Der letzte Schritt verankert Verbesserung.","erklaerung_ausfuehrlich":"Standardisierung und neue Experimente schließen den Kreis.","beispiel":"Erfolgreiches sichern, Fehlendes korrigieren."},
+  {"id":"u32","frage":"Was ist ein Prozessindikator (KPI) im Service?","antworten":{"a":"Durchlaufzeit pro Bestellung","b":"Lieblingsfarbe der Gäste","c":"Wochentag"},"richtige_antwort":"a","erklaerung_kurz":"Zeitindikatoren zeigen Engpässe.","erklaerung_ausfuehrlich":"Mit Wartezeit und Fehlerquote kombinieren.","beispiel":"Zeit bis Ausgabe."},
+  {"id":"u33","frage":"Welche Maßnahme verbessert Qualität kurzfristig?","antworten":{"a":"Arbeitsanweisungen klar visualisieren","b":"Logo neu malen","c":"Alles gleichzeitig ändern"},"richtige_antwort":"a","erklaerung_kurz":"Visuelle Standards senken Fehlerquote.","erklaerung_ausfuehrlich":"Einführung mit Training und Feedback kombinieren.","beispiel":"Checklisten, Bilder."},
+  {"id":"u34","frage":"Was erhöht die Lieferantenmacht?","antworten":{"a":"Wenige Lieferanten und hohe Umstellungskosten","b":"Viele alternative Quellen","c":"Standardisierte Inputs"},"richtige_antwort":"a","erklaerung_kurz":"Knappheit und Wechselbarrieren stärken Lieferanten.","erklaerung_ausfuehrlich":"Langfristige Verträge, Dual Sourcing und Eigenfertigung balancieren.","beispiel":"Abhängigkeit steigt."},
+  {"id":"u35","frage":"Was erhöht die Bedrohung durch Substitute?","antworten":{"a":"Geringe Wechselkosten und ähnliche Bedürfnisse","b":"Hohe Markentreue","c":"Einzigartige Leistung"},"richtige_antwort":"a","erklaerung_kurz":"Substitute konkurrieren um das gleiche Bedürfnis.","erklaerung_ausfuehrlich":"Monitoring: Kundenjobs, Trends, Preis-Leistungs-Verhältnis.","beispiel":"Kunden wechseln leicht."},
+  {"id":"u36","frage":"Welcher PESTEL-Faktor betrifft neue Datenschutzgesetze?","antworten":{"a":"Recht","b":"Technik","c":"Soziales"},"richtige_antwort":"a","erklaerung_kurz":"Rechtliche Vorgaben formen Spielräume.","erklaerung_ausfuehrlich":"Compliance-Prozesse einführen, Schulungen durchführen.","beispiel":"DSGVO-Regeln."},
+  {"id":"u37","frage":"Welcher PESTEL-Faktor betrifft Trend zu veganer Ernährung?","antworten":{"a":"Soziales","b":"Politik","c":"Technik"},"richtige_antwort":"a","erklaerung_kurz":"Soziokulturelle Trends prägen Mörkte.","erklaerung_ausfuehrlich":"Sortiment anpassen, Kommunikation aktualisieren.","beispiel":"Werte und Vorlieben ändern Nachfrage."},
+  {"id":"u38","frage":"Welcher PESTEL-Faktor betrifft neue preiswerte Kühltechnik?","antworten":{"a":"Technik","b":"Umwelt","c":"Wirtschaft"},"richtige_antwort":"a","erklaerung_kurz":"Technologischer Fortschritt verändert Kostenstrukturen.","erklaerung_ausfuehrlich":"Investitionsrechnung: Amortisation, Energieverbrauch, Wartung.","beispiel":"Neue Maschinen."},
+  {"id":"u39","frage":"Welche Einheit passt typischerweise zur Cashcow?","antworten":{"a":"Hoher Anteil in reifem Markt, stabiler Cashflow","b":"Niedriger Anteil in hohem Wachstum","c":"Niedriger Anteil in niedrigem Wachstum"},"richtige_antwort":"a","erklaerung_kurz":"Cashcows liefern Überschüsse bei geringem Invest.","erklaerung_ausfuehrlich":"Überschüsse zur Stärkung von Stars/Innovationen nutzen; Abschöpfung nicht übertreiben.","beispiel":"Finanziert Innovation."},
+  {"id":"u40","frage":"Was ist eine sinnvolle Strategie für Stars?","antworten":{"a":"Investieren zur Sicherung des hohen Anteils","b":"Sofortiger Ausstieg","c":"Keine Ressourcen"},"richtige_antwort":"a","erklaerung_kurz":"Stars können Cashcows von morgen werden.","erklaerung_ausfuehrlich":"Fokus: Kapazität, Qualität, Skalierung.","beispiel":"Wachstum nutzen."},
+  {"id":"u41","frage":"Welche Aussage zu Dogs ist korrekt?","antworten":{"a":"Oft geringe Attraktivität; selektiver Rückzug möglich","b":"Immer behalten","c":"Immer schließen"},"richtige_antwort":"a","erklaerung_kurz":"Dogs binden Kapital ohne klare Perspektive.","erklaerung_ausfuehrlich":"Entscheidung abhängig von Synergien, Image, Fixkosten.","beispiel":"Ressourcen freisetzen."},
+  {"id":"u42","frage":"Welche Information braucht man für die BCG-Positionierung?","antworten":{"a":"Relativen Marktanteil und Marktwachstum","b":"Logo-Manual","c":"Anzahl der Mitarbeitenden"},"richtige_antwort":"a","erklaerung_kurz":"Ohne diese Größen keine Quadrantenzuordnung.","erklaerung_ausfuehrlich":"Marktdefinition konsistent halten.","beispiel":"Kernachsen."},
+  {"id":"u43","frage":"Was zeigen die Geldpfeile in der Grundgrafik inhaltlich?","antworten":{"a":"Kreislauf von Einnahmen, Kosten und Reinvestition","b":"Einmalige Zahlung","c":"Nur Steuern"},"richtige_antwort":"a","erklaerung_kurz":"Unternehmen funktionieren als Wertschöpfungs- und Geldkreislauf.","erklaerung_ausfuehrlich":"Nachfrage sichert Fortbestand, Investitionen treiben Innovation.","beispiel":"Geld fließt zurück in Löhne/Material/Ideen."},
+  {"id":"u44","frage":"Warum führen die Ballons auf den Stern zu?","antworten":{"a":"Sie symbolisieren, dass Vision, Mission und Werte Ziele leiten","b":"Sie sind Dekoration ohne Bedeutung","c":"Sie zeigen die Wetterlage"},"richtige_antwort":"a","erklaerung_kurz":"Die Elemente richten Handeln auf Ziele aus.","erklaerung_ausfuehrlich":"Ziele werden aus Vision/Mission/Werten abgeleitet.","beispiel":"Richtungssymbolik.", "grafik": { "template": "normative_v1" }},
+  {"id":"u45","frage":"Welche Maßnahme senkt Käufermacht?","antworten":{"a":"Einzigartige Leistung und höhere Wechselkosten","b":"Weniger Qualität bei gleichem Preis","c":"Nur Preis senken"},"richtige_antwort":"a","erklaerung_kurz":"Differenzierung und Ökosysteme reduzieren Preisdruck.","erklaerung_ausfuehrlich":"Serviceverträge, Bonusprogramme, personalisierte Angebote.","beispiel":"Bindung steigt."},
+  {"id":"u46","frage":"Welche Aussage zu Konkurrenzintensität trifft zu?","antworten":{"a":"Viele ähnlich starke Anbieter erhöhen Rivalität","b":"Hohe Markteintrittsbarrieren erhöhen Rivalität","c":"Starke Produktunterschiede mindern Rivalität"},"richtige_antwort":"a","erklaerung_kurz":"Fragmentierte Märkte kämpfen stärker um Anteile.","erklaerung_ausfuehrlich":"Markentreue und Differenzierung dämpfen Rivalität.","beispiel":"Preis- und Werbedruck."},
+  {"id":"u47","frage":"Welche Maßnahme macht ein Ziel attraktiver (A in SMART)?","antworten":{"a":"Sinn und Nutzen für Beteiligte zeigen","b":"Mehr Wörter ohne Inhalt","c":"Frist weglassen"},"richtige_antwort":"a","erklaerung_kurz":"Attraktive Ziele mobilisieren Energie.","erklaerung_ausfuehrlich":"Beteiligung, Sinn, machbare Etappen erhöhen Umsetzungsrate.","beispiel":"Motivation."},
+  {"id":"u48","frage":"Was ist ein gutes Beispiel für Messbarkeit (M in SMART)?","antworten":{"a":"Verkauf steigern","b":"+10% Absatz vs. Vorwoche, gezählt an Kasse","c":"Sehr gut werden"},"richtige_antwort":"b","erklaerung_kurz":"Messmethode definiert, wie geprüft wird.","erklaerung_ausfuehrlich":"Quelle, Zeitraum und Einheit festlegen.","beispiel":"Konkrete Messmethode."},
+  {"id":"u49","frage":"Welche externe Chance könnte SWOT unter O führen?","antworten":{"a":"Trend zu zuckerarmen Produkten","b":"Kapazitätsengpass in eigener Küche","c":"Fehlende Checklisten"},"richtige_antwort":"a","erklaerung_kurz":"Chancen stammen aus Umfeld und Markt.","erklaerung_ausfuehrlich":"Produktportfolio und Kommunikation anpassen.","beispiel":"Neue Zielgruppen."},
+  {"id":"u50","frage":"Welche Aussage verbindet PESTEL mit Strategiearbeit sinnvoll?","antworten":{"a":"Regelmäßige Umweltanalyse liefert Input für SWOT und Five Forces","b":"PESTEL ersetzt Ziele","c":"PESTEL ist nur für Großkonzerne"},"richtige_antwort":"a","erklaerung_kurz":"Werkzeuge greifen ineinander: Umwelt → Lagebild → Optionen.","erklaerung_ausfuehrlich":"Kombination erhöht Entscheidungsqualität und Tempo.","beispiel":"Methoden ergänzen sich."}
+]
+</script>
+
+<script>
+(() => {
+  const $ = (sel, el=document) => el.querySelector(sel);
+  const $$ = (sel, el=document) => [...el.querySelectorAll(sel)];
+  const diag = $('#diag');
+  const count = $('#count');
+  const intro = $('#intro');
+  const stage = $('#stage');
+  const result = $('#result');
+  const startBtn = $('#startBtn');
+  const historyInfo = $('#historyInfo');
+  const importBtn = $('#importBtn'); 
+  const exportBtn = $('#exportBtn'); 
+  const resetHistoryBtn = $('#resetHistoryBtn');
+
+  const TEMPLATE_REGISTRY = {
+    pestel_v1: './externeanalyse6.jpeg',
+    fiveforces_v1: './externeanalyse6.jpeg',
+    hierarchie_v1: './hierachiestufen.jpeg',
+    interneanalyse_v1: './interneanalyse7.jpeg',
+    mission_v1: './mission.jpeg',
+    normative_v1: './nominative-management.jpeg',
+    swot_v1: './swot8.jpeg',
+    fuehrung_v1: './unternehmensführung.jpeg',
+    kultur_v1: './unternehmenskultur.jpeg',
+    wachstum_v1: './wachstumstratagie10.jpeg',
+    wettbewerb_v1: './wettbewerbsstratagieen9.jpeg',
+    ziele_v1: './ziele4.jpeg'
+  };
+
+  function parseQuestionsFromScript(text){
+    const raw = (text ?? ($('#questions-json')?.textContent || ''));
+    let t = raw.replace(/^﻿/, '').replace(/\r\n?/g, '\n').trim();
+    let lines = t.split(/\n/);
+    if (lines.length > 1 && !/^\s*[\[{]/.test(lines[0])) { lines.shift(); }
+    t = lines.join('\n');
+    try { const data = JSON.parse(t); return Array.isArray(data)?data:[]; }
+    catch(e){ return []; }
+  }
+
+  async function renderGraphic(container, q){
+    container.innerHTML='';
+    const g = q._gfx;
+    if(!g){ container.style.display='none'; return; }
+    container.style.display='';
+    const src = g.mode==='template' ? TEMPLATE_REGISTRY[g.template] : g.src;
+    if(!src){ const w=document.createElement('div'); w.className='muted'; w.textContent='Vorlage fehlt.'; container.appendChild(w); return; }
+    const alt = g.alt || 'Grafik';
+    
+    try {
+      const el = document.createElement('img'); el.src=src; el.alt=alt; styleImage(el); container.appendChild(el);
+      if(g.beschreibung){ const cap=document.createElement('div'); cap.className='muted'; cap.textContent=g.beschreibung; container.appendChild(cap); }
+    } catch(err){ const fb=document.createElement('div'); fb.className='muted'; fb.textContent='Grafik konnte nicht geladen werden.'; container.appendChild(fb); }
+  }
+  function styleImage(el){ el.style.maxWidth='100%'; el.style.border='1px solid #334155'; el.style.borderRadius='10px'; el.style.display='block'; el.style.margin='6px 0 12px'; }
+
+  function normalize(items){
+    return (Array.isArray(items)?items:[]).map(it=>{
+      const out = {...it};
+      out.antworten = out.antworten || {};
+      out.frage = out.frage || '';
+      out.richtige_antwort = out.richtige_antwort || Object.keys(out.antworten)[0] || '';
+
+      const direct = out.bild_url || out.image_url || out.image || out.grafik_url;
+      if (direct) {
+        out._gfx = { mode:'url', src: direct, alt: out.bild_alt || out.alt || out.grafik_beschreibung || 'Grafik', beschreibung: out.grafik_beschreibung || '' };
+      } else if (out.grafik && typeof out.grafik === 'object') {
+        const g = out.grafik;
+        out._gfx = { mode:'template', template: g.template || g.vorlage || g.id || '', alt: g.alt || 'Grafik', beschreibung: g.beschreibung || '' };
+      } else {
+        out._gfx = null;
+      }
+      return out;
+    });
+  }
+
+  let QUESTIONS = [];
+  try {
+    QUESTIONS = normalize(parseQuestionsFromScript()); 
+    startBtn.disabled=false; 
+    count.textContent = `${QUESTIONS.length} Fragen geladen`;
+    if (QUESTIONS.length === 0) {
+      count.textContent = "Fehler: Keine Fragen im Script-Tag gefunden.";
+    }
+  } catch (e) {
+     count.textContent = "Fehler beim Laden der Fragen.";
+     console.error("Fehler beim Parsen der JSON-Fragen:", e);
+  }
+
+  function shuffleArray(array) {
+    let currentIndex = array.length,  randomIndex;
+    while (currentIndex != 0) {
+      randomIndex = Math.floor(Math.random() * currentIndex);
+      currentIndex--;
+      [array[currentIndex], array[randomIndex]] = [
+        array[randomIndex], array[currentIndex]];
+    }
+    return array;
+  }
+
+  const pick12 = () => shuffleArray(QUESTIONS.slice()).slice(0, 12);
+
+  function renderQuestion(){
+    const i = quiz.i; const item = quiz.items[quiz.i]; const letters = Object.keys(item.antworten || {});
+    stage.innerHTML = `
+      <div class="muted">Frage ${i+1} von ${quiz.items.length} (aus ${QUESTIONS.length} gesamt)</div>
+      <div id="gblock"></div>
+      <div class="qtxt">${item.frage || ''}</div>
+      <div class="answers">
+        ${letters.map(k=>`<button class='opt' data-key='${k}'><strong>${k.toUpperCase()}</strong> <span>${item.antworten[k]}</span></button>`).join('')}
+      </div>
+      <div class='footer'>
+        <span class='pill' id='timer'>Weiter in 10s …</span>
+        <div style='display:flex;gap:8px'>
+          <button class='btn' id='nextBtn' disabled>Weiter</button>
+          <button class='btn' id='abortBtn'>Abbrechen</button>
+        </div>
+      </div>`;
+    renderGraphic(document.getElementById('gblock'), item);
+    $$('.opt', stage).forEach(btn=>btn.addEventListener('click',()=>selectAnswer(btn,item)));
+    $('#abortBtn',stage).addEventListener('click',resetAll);
+  }
+
+  let autoTimer=null;
+  function selectAnswer(btn,item){
+    const key=btn.dataset.key; const correct=item.richtige_antwort;
+    $$('.opt',stage).forEach(b=>{ b.classList.add(b.dataset.key===correct?'correct':'wrong'); b.disabled=true; });
+    const ok=key===correct; if(ok)quiz.correct++;
+    const exp=document.createElement('div'); exp.className='explain';
+    exp.innerHTML=`<div>${ok?'✅':'❌'} Richtige Lösung: <strong>${(correct||'').toUpperCase()}</strong> – ${(item.antworten&&item.antworten[correct])||''}</div>
+    <div><strong>Erklärung:</strong> ${item.erklaerung_kurz||''}</div>
+    <div class='muted'>${item.erklaerung_ausfuehrlich||''}</div>
+    <div><strong>Beispiel:</strong> ${item.beispiel||''}</div>`;
+    stage.appendChild(exp);
+    quiz.log.push({id:item.id,frage:item.frage,gegeben:key,richtig:correct,ok});
+    const nextBtn=$('#nextBtn',stage); nextBtn.disabled=false; nextBtn.onclick=next;
+    let t=10;const timer=$('#timer',stage); clearInterval(autoTimer); autoTimer=setInterval(()=>{t--;timer.textContent=`Weiter in ${t}s …`;if(t<=0){clearInterval(autoTimer);next();}},1000);
+  }
+
+  function next(){ clearInterval(autoTimer); if(++quiz.i<quiz.items.length){renderQuestion();} else { showResult(); } }
+
+  function showResult(){
+    stage.style.display='none'; result.style.display='';
+    const total=quiz.items.length; const pct=Math.round(100*quiz.correct/total);
+    let badge=`<span class='badge bad'>${pct}% – NICHT BESTANDEN</span>`; let verdict='NICHT BESTANDEN';
+    
+    // --- KORRIGIERT: Benotung ab 90% (inklusiv) ---
+    if(pct>=90){badge=`<span class='badge good'>${pct}% – SEHR GUT GEMACHT – SPITZE! Weiter so!</span>`;verdict='SEHR GUT';}
+    else if(pct>75){badge=`<span class'badge good'>${pct}% – GUT GEMACHT!</span>`;verdict='GUT';}
+    else if(pct>55){badge=`<span class='badge ok'>${pct}% – BESTANDEN</span>`;verdict='BESTANDEN';}
+    
+    const log=quiz.log.map((r,i)=>`<div>${i+1}. ${r.frage}<br><span class='muted'>Antwort: ${r.gegeben? r.gegeben.toUpperCase():''} ${r.ok?'✅':'❌'}</span></div>`).join('');
+    result.innerHTML=`<h2>Auswertung (${quiz.correct} / ${total} Richtig)</h2>${badge}<div class='list'>${log}</div><div class='footer'><button class='btn' id='again'>Nochmal</button><button class='btn' id='home'>Start</button></div>`;
+    $('#again',result).onclick=()=>start(); $('#home',result).onclick=()=>resetAll();
+    const key='bwl_quiz_runs_v1'; const arr=JSON.parse(localStorage.getItem(key)||'[]'); arr.unshift({ts:new Date().toISOString(),pct,verdict}); localStorage.setItem(key,JSON.stringify(arr));
+  }
+
+  function start(){ quiz={items:pick12(),i:0,correct:0,log:[]}; intro.style.display='none'; stage.style.display=''; result.style.display='none'; renderQuestion(); }
+  function resetAll(){ clearInterval(autoTimer); stage.style.display='none'; result.style.display='none'; intro.style.display=''; showHistory(); }
+
+  function showHistory() {
+    const key='bwl_quiz_runs_v1';
+    const arr = JSON.parse(localStorage.getItem(key) || '[]');
+    
+    if (arr.length === 0) {
+      historyInfo.innerHTML = '';
+      return;
+    }
+    
+    // --- KORRIGIERT: Benotung ab 90% (inklusiv) ---
+    const getGrade = (pct) => {
+      if (pct >= 90) return 1; // Sehr Gut (90-100%)
+      if (pct > 75) return 2;  // Gut (76-89%)
+      if (pct > 55) return 3;  // Bestanden (56-75%)
+      return 4; // Nicht Bestanden (<56%)
+    };
+    
+    const getClass = (verdict) => {
+      if (verdict === 'SEHR GUT') return 'history-vgood';
+      if (verdict === 'GUT') return 'history-good';
+      if (verdict === 'BESTANDEN') return 'history-ok';
+      return 'history-bad';
+    };
+    
+    const listHtml = arr.map(item => {
+      const date = new Date(item.ts).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' });
+      const cssClass = getClass(item.verdict);
+      return `<li class="history-item ${cssClass}">
+        <div>
+          <strong>${item.verdict}</strong> (${item.pct}%)
+          <span> — ${date} Uhr</span>
+        </div>
+      </li>`;
+    }).join('');
+    
+    const total = arr.length;
+    const sumOfGrades = arr.reduce((acc, item) => acc + getGrade(item.pct), 0);
+    const avgGradeNum = Math.round(sumOfGrades / total);
+    
+    const reverseGradeMap = { 1: 'SEHR GUT (1)', 2: 'GUT (2)', 3: 'BESTANDEN (3)', 4: 'NICHT BESTANDEN (4)' };
+    const avgGradeText = reverseGradeMap[avgGradeNum] || 'Unbekannt';
+
+    historyInfo.innerHTML = `
+      <div class="history-box">
+        <h3>Bisherige Tests</h3>
+        <ul class="history-list">${listHtml}</ul>
+        <div class="history-summary">
+          <span>Tests gesamt: ${total}</span>
+          <span>Durchschnittsnote: ${avgGradeText}</span>
+        </div>
+      </div>
+    `;
+  }
+  
+  function importFromJson() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json,application/json';
+    
+    input.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      
+      const reader = new FileReader();
+      reader.onload = (res) => {
+        try {
+          const text = res.target.result;
+          const newQuestions = normalize(parseQuestionsFromScript(text));
+          
+          if (newQuestions.length > 0) {
+            QUESTIONS.push(...newQuestions);
+            count.textContent = `${QUESTIONS.length} Fragen geladen`;
+            alert(`${newQuestions.length} Fragen erfolgreich importiert!`);
+          } else {
+            alert('Keine gültigen Fragen in der Datei gefunden.');
+          }
+        } catch (err) {
+          console.error('Fehler beim Parsen der JSON-Datei:', err);
+          alert('Fehler: Die Datei konnte nicht gelesen werden. Stellen Sie sicher, dass sie im korrekten JSON-Format ist.');
+        }
+      };
+      reader.readAsText(file);
+    };
+    
+    input.click();
+  }
+  
+  function resetHistory() {
+    if (confirm('Möchten Sie wirklich alle gespeicherten Ergebnisse löschen? Dies kann nicht rückgängig gemacht werden.')) {
+      const key = 'bwl_quiz_runs_v1';
+      localStorage.removeItem(key);
+      showHistory(); 
+      alert('Verlauf wurde gelöscht.');
+    }
+  }
+
+  function exportToJson() {
+    const jsonString = JSON.stringify(QUESTIONS, null, 4);
+    const blob = new Blob([jsonString], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'quiz_backup.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+  
+  let quiz=null;
+  startBtn.addEventListener('click',start);
+  importBtn.addEventListener('click', importFromJson); 
+  exportBtn.addEventListener('click', exportToJson);
+  resetHistoryBtn.addEventListener('click', resetHistory);
+  
+  showHistory(); 
+
+})();
+</script>
+</body>
+</html>

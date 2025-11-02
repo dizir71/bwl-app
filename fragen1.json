@@ -1,0 +1,467 @@
+[
+  {
+    "id": "u1-var1",
+    "frage": "Wodurch wird der Grundkreislauf eines Unternehmens 'geschlossen'?",
+    "antworten": {
+      "a": "Durch die Bezahlung der Mitarbeiter (Lohn).",
+      "b": "Durch die Idee für ein neues Produkt.",
+      "c": "Durch die Einnahmen (Geld) der Kunden für die Leistung.",
+      "d": "Durch die Anmeldung eines Patents."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Der Geldstrom vom Kunden zurück zum Unternehmen schließt den Kreislauf.",
+    "erklaerung_ausfuehrlich": "Das Unternehmen investiert Geld in Arbeit und Material (Input), erstellt ein Produkt (Output), das der Kunde kauft. Der Geldfluss des Kunden zurück zum Unternehmen (Einnahme) finanziert neuen Input und schließt so den Kreislauf.",
+    "beispiel": "Ohne Bezahlung durch Kunden kann die Bäckerei kein neues Mehl kaufen."
+  },
+  {
+    "id": "u1-var2",
+    "frage": "Welche Aussage zum Grundkreislauf eines Unternehmens ist FALSCH?",
+    "antworten": {
+      "a": "Unternehmen wandeln Input in Output um.",
+      "b": "Unternehmen müssen einen Nutzen für Kunden schaffen.",
+      "c": "Der Kreislauf beginnt immer mit einer Werbekampagne.",
+      "d": "Einnahmen werden zur Deckung von Kosten benötigt."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Der Kreislauf beginnt mit einer Idee oder Investition, nicht zwingend mit Werbung.",
+    "erklaerung_ausfuehrlich": "Werbung ist ein Werkzeug, um den Kreislauf zu beschleunigen (Kauf durch Kunden), aber der fundamentale Kreislauf ist Leistungserstellung (Arbeit/Produkt) und Finanzierung (Geld).",
+    "beispiel": "Ein guter Handwerker braucht manchmal keine Werbung, der Kreislauf funktioniert trotzdem."
+  },
+  {
+    "id": "u2-var1",
+    "frage": "Was ist der Unterschied zwischen einer Vision und einer Mission?",
+    "antworten": {
+      "a": "Die Vision ist das Ziel (Wohin?), die Mission ist der Zweck (Warum?).",
+      "b": "Die Vision ist der Zweck (Warum?), die Mission ist das Ziel (Wohin?).",
+      "c": "Die Vision ist der Tagesplan, die Mission ist der 5-Jahres-Plan.",
+      "d": "Es gibt keinen Unterschied."
+    },
+    "richtige_antwort": "a",
+    "erklaerung_kurz": "Vision = Wohin wollen wir? Mission = Warum gibt es uns?",
+    "erklaerung_ausfuehrlich": "Die Vision ist das inspirierende Zukunftsbild (z.B. 'Ein Computer auf jedem Schreibtisch'). Die Mission beschreibt den Auftrag und den Nutzen des Unternehmens (z.B. 'Menschen befähigen, kreativ zu sein').",
+    "beispiel": "Vision: 'Bester Bäcker der Stadt werden.' Mission: 'Jeden Morgen frische Backwaren mit lokalen Zutaten anbieten.'"
+  },
+  {
+    "id": "u2-var2",
+    "frage": "Welches dieser Beispiele ist am ehesten eine 'Vision'?",
+    "antworten": {
+      "a": "Die Schichtplanung für nächste Woche.",
+      "b": "Die Eröffnung einer Filiale bis zum 30.09.",
+      "c": "Der führende Anbieter für nachhaltige Energie in Europa werden.",
+      "d": "Die Einhaltung der Datenschutzgesetze."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Eine Vision ist ein langfristiges, inspirierendes und oft ambitioniertes Zukunftsbild.",
+    "erklaerung_ausfuehrlich": "Antwort (c) ist ein großes, langfristiges Ziel (Vision). (b) ist ein terminiertes, operatives Ziel. (a) ist ein kurzfristiger Plan. (d) ist eine rechtliche Rahmenbedingung.",
+    "beispiel": "Tesla Vision: 'Den Übergang zu nachhaltiger Energie beschleunigen.'"
+  },
+  {
+    "id": "u3-var1",
+    "frage": "Welcher Faktor gehört NICHT zur PESTEL-Analyse?",
+    "antworten": {
+      "a": "Neue EU-Gesetze (Legal)",
+      "b": "Die hohe Qualifikation der eigenen Mitarbeiter (Internal)",
+      "c": "Der Trend zum Home-Office (Social)",
+      "d": "Die Entwicklung von KI-Tools (Technological)"
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "PESTEL analysiert nur EXTERNE Faktoren. Eigene Mitarbeiter sind INTERN.",
+    "erklaerung_ausfuehrlich": "Die PESTEL-Analyse scannt das Umfeld (Makro-Umwelt). Die Qualifikation der eigenen Mitarbeiter ist ein interner Faktor und wird in der SWOT-Analyse als Stärke (Strength) analysiert.",
+    "beispiel": "Extern (PESTEL): Fachkräftemangel auf dem Arbeitsmarkt. Intern (SWOT): Wir haben hochqualifizierte Mitarbeiter."
+  },
+  {
+    "id": "u3-var2",
+    "frage": "Eine steigende Inflation, die die Kaufkraft der Kunden senkt, wird in PESTEL welchem Faktor zugeordnet?",
+    "antworten": {
+      "a": "P (Politisch)",
+      "b": "E (Wirtschaftlich / Economic)",
+      "c": "S (Sozial)",
+      "d": "L (Rechtlich / Legal)"
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Inflation ist ein zentraler wirtschaftlicher (Economic) Faktor.",
+    "erklaerung_ausfuehrlich": "Wirtschaftliche Faktoren umfassen alle makroökonomischen Größen wie Inflation, Zinsen, Arbeitslosenquote und Wirtschaftswachstum, die das Unternehmen beeinflussen.",
+    "beispiel": "Hohe Inflation (E) führt zu höheren Kosten und geringerer Nachfrage."
+  },
+  {
+    "id": "u4-var1",
+    "frage": "Welche Management-Ebene ist für die Umsetzung von Zielen und die detaillierte Planung (z.B. Schichtpläne) zuständig?",
+    "antworten": {
+      "a": "Die normative Ebene (Top-Management)",
+      "b": "Die operative Ebene (Unteres Management / Basis)",
+      "c": "Die strategische Ebene (Mittleres Management)",
+      "d": "Die PESTEL-Ebene"
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Operativ (Basis) = Umsetzung im Tagesgeschäft.",
+    "erklaerung_ausfuehrlich": "Die Unternehmenspyramide (Richtung → Planung → Umsetzung) entspricht oft den Managementebenen (Normativ/Strategisch → Taktisch → Operativ). Die operative Ebene setzt die Pläne in die Tat um.",
+    "beispiel": "Oben (Richtung): 'Wir wollen 20% mehr verkaufen.' Unten (Umsetzung): 'Du, Max, übernimmst heute Kasse 2.'"
+  },
+  {
+    "id": "u4-var2",
+    "frage": "Wofür ist die 'Strategische Planung' (mittlere Ebene der Pyramide) primär verantwortlich?",
+    "antworten": {
+      "a": "Die langfristige Vision und die Grundwerte festzulegen.",
+      "b": "Die täglichen Aufgaben der Mitarbeiter zu kontrollieren.",
+      "c": "Die Richtung (Vision) in konkrete Pläne und Maßnahmen zu übersetzen.",
+      "d": "Nur auf externe PESTEL-Faktoren zu reagieren."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Die Mitte (Planung) übersetzt die Vision (Richtung) in machbare Schritte (Umsetzung).",
+    "erklaerung_ausfuehrlich": "Die strategische/taktische Ebene ist das Bindeglied. Sie nimmt die langfristige Richtung (Top) und bricht sie herunter, damit die operative Ebene (Basis) sie umsetzen kann.",
+    "beispiel": "Vision: 'Bester Bäcker der Stadt'. Plan: 'Wir eröffnen 3 neue Filialen in 2 Jahren.'"
+  },
+  {
+    "id": "u5-var1",
+    "frage": "Wofür steht das 'S' in der SMART-Methode?",
+    "antworten": {"a": "Schnell", "b": "Spezifisch", "c": "Simpel", "d": "Standardisiert"},
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "S = Spezifisch. Das Ziel muss eindeutig definiert sein.",
+    "erklaerung_ausfuehrlich": "Die SMART-Regel operationalisiert Ziele. 'Spezifisch' bedeutet, dass das Ziel klar und unmissverständlich formuliert sein muss (Was soll erreicht werden?).",
+    "beispiel": "Statt 'besser werden' (unspezifisch) -> 'Fehlerquote bei Produkt A senken' (spezifisch)."
+  },
+  {
+    "id": "u5-var2",
+    "frage": "Wofür steht das 'M' in der SMART-Methode?",
+    "antworten": {"a": "Messbar", "b": "Mitarbeiterorientiert", "c": "Monetär", "d": "Maximal"},
+    "richtige_antwort": "a",
+    "erklaerung_kurz": "M = Messbar. Das Ziel muss quantifizierbar sein.",
+    "erklaerung_ausfuehrlich": "Ein Ziel muss 'messbar' sein, damit man objektiv überprüfen kann, ob es erreicht wurde. 'Monetär' ist eine Art von Messbarkeit, aber 'Messbar' ist der Oberbegriff.",
+    "beispiel": "Statt 'mehr Umsatz' -> '10.000€ mehr Umsatz'."
+  },
+  {
+    "id": "u5-var3",
+    "frage": "Wofür steht das 'A' in der SMART-Methode?",
+    "antworten": {"a": "Automatisiert", "b": "Analytisch", "c": "Attraktiv / Akzeptiert", "d": "Allgemeingültig"},
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "A = Attraktiv / Akzeptiert. Das Ziel muss motivierend sein.",
+    "erklaerung_ausfuehrlich": "Das 'A' steht oft für 'Attraktiv', 'Akzeptiert' oder auch 'Achievable' (Erreichbar). Es stellt sicher, dass die Verantwortlichen das Ziel auch wirklich annehmen und als positiv bewerten.",
+    "beispiel": "Ein Ziel, das als unattraktiv oder unfair empfunden wird, wird seltener erreicht."
+  },
+  {
+    "id": "u5-var4",
+    "frage": "Wofür steht das 'R' in der SMART-Methode?",
+    "antworten": {"a": "Rentabel", "b": "Ressourcenschonend", "c": "Relevant / Realistisch", "d": "Risikoreich"},
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "R = Realistisch / Relevant. Das Ziel muss machbar und sinnvoll sein.",
+    "erklaerung_ausfuehrlich": "Das Ziel muss mit den verfügbaren Mitteln (Personal, Budget, Zeit) 'realistisch' erreichbar sein. Es muss außerdem 'relevant' für die übergeordneten Unternehmensziele sein.",
+    "beispiel": "Eine Umsatzverdopplung in 2 Tagen ist meist nicht realistisch."
+  },
+  {
+    "id": "u5-var5",
+    "frage": "Welche Komponente der SMART-Regel prüft, ob eine klare Frist gesetzt wurde?",
+    "antworten": {"a": "S (Spezifisch)", "b": "M (Messbar)", "c": "R (Realistisch)", "d": "T (Terminiert)"},
+    "richtige_antwort": "d",
+    "erklaerung_kurz": "T = Terminiert. Es muss einen klaren Endzeitpunkt geben.",
+    "erklaerung_ausfuehrlich": "'Terminiert' (oder Time-bound) stellt die Frage 'Bis wann?'. Ohne eine klare Frist ist ein Ziel nicht überprüfbar und wird oft aufgeschoben.",
+    "beispiel": "Nicht terminiert: 'Irgendwann'. Terminiert: 'Bis zum 31. Dezember.'"
+  },
+  {
+    "id": "u6-var1",
+    "frage": "Warum ist die Formulierung 'Wir wollen gutes Wachstum erreichen' NICHT SMART?",
+    "antworten": {
+      "a": "Weil es nicht terminiert ist (T fehlt).",
+      "b": "Weil es nicht messbar ist (M fehlt).",
+      "c": "Weil es weder messbar (M) noch terminiert (T) ist.",
+      "d": "Weil es nicht attraktiv (A) ist."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Was bedeutet 'gut' (nicht messbar) und bis wann (nicht terminiert)?",
+    "erklaerung_ausfuehrlich": "Die Formulierung scheitert an M (Messbar: Was sind 'gutes' Wachstum? +5%? +10%?) und T (Terminiert: Bis wann soll das erreicht werden? Dieses Jahr? In 5 Jahren?).",
+    "beispiel": "SMART wäre: 'Wir wollen 10% (M) Wachstum (S) bis Ende des Geschäftsjahres (T) erreichen.'"
+  },
+  {
+    "id": "u6-var2",
+    "frage": "Welche Formulierung ist SMART?",
+    "antworten": {
+      "a": "Die Kundenzufriedenheit muss schnellstmöglich steigen.",
+      "b": "Alle Mitarbeiter müssen geschult werden.",
+      "c": "Reduzierung der Produktionsfehler bei Produkt X um 5% bis zum 30.06.",
+      "d": "Wir wollen der beste Anbieter auf dem Markt sein."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "S (Fehler reduzieren), M (um 5%), T (bis 30.06.).",
+    "erklaerung_ausfuehrlich": "(a) ist nicht messbar ('steigen') und nicht terminiert ('schnellstmöglich'). (b) ist nicht terminiert. (d) ist nicht messbar ('bester'). Nur (c) ist spezifisch, messbar und terminiert.",
+    "beispiel": "(c) ist ein klares, überprüfbares Ziel."
+  },
+  {
+    "id": "u7-var1",
+    "frage": "Ein Wiener Schnitzel-Restaurant beginnt, seine Schnitzel auch über einen Online-Shop nach Deutschland zu versenden. Welche Ansoff-Strategie ist das?",
+    "antworten": {
+      "a": "Produktentwicklung",
+      "b": "Marktdurchdringung",
+      "c": "Marktentwicklung",
+      "d": "Diversifikation"
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Gleiches Produkt (Schnitzel) wird in einem neuen Markt (Deutschland/Online) angeboten.",
+    "erklaerung_ausfuehrlich": "Es ist eine Marktentwicklung, da das bestehende Produkt ('Wiener Schnitzel') auf einem neuen geografischen Markt (Deutschland) bzw. über einen neuen Vertriebsweg (Online) verkauft wird.",
+    "beispiel": "Gleiches Produkt, neuer Markt."
+  },
+  {
+    "id": "u7-var2",
+    "frage": "Welche Strategie beschreibt den Verkauf von *neuen* Produkten an *bestehende* Kunden?",
+    "antworten": {
+      "a": "Marktdurchdringung",
+      "b": "Marktentwicklung",
+      "c": "Produktentwicklung",
+      "d": "Diversifikation"
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Produktentwicklung = Neues Produkt, alter Markt.",
+    "erklaerung_ausfuehrlich": "Wenn ein Unternehmen seine bekannten Stammkunden nutzt, um ihnen neue Produkte anzubieten, ist dies eine Produktentwicklung. Das Risiko ist geringer, da der Kundenstamm bereits Vertrauen hat.",
+    "beispiel": "Eine Bäckerei (alter Markt) bietet jetzt auch Kaffee (neues Produkt) an."
+  },
+  {
+    "id": "u8-var1",
+    "frage": "Welche Strategie in der Ansoff-Matrix wird durch 'Alt / Neu' (Bestehendes Produkt / Neuer Markt) beschrieben?",
+    "antworten": {
+      "a": "Marktentwicklung",
+      "b": "Produktentwicklung",
+      "c": "Diversifikation",
+      "d": "Marktdurchdringung"
+    },
+    "richtige_antwort": "a",
+    "erklaerung_kurz": "Alt / Neu = Bestehendes Produkt auf neuem Markt = Marktentwicklung.",
+    "erklaerung_ausfuehrlich": "Die Ansoff-Matrix nutzt die Dimensionen Produkt (Alt/Neu) und Markt (Alt/Neu). Marktentwicklung ist der Vorstoß mit bewährten Produkten in neue Märkte.",
+    "beispiel": "Coca-Cola (altes Produkt) in einem neuen Land verkaufen (neuer Markt)."
+  },
+  {
+    "id": "u8-var2",
+    "frage": "Welche Strategie in der Ansoff-Matrix wird durch 'Neu / Neu' (Neues Produkt / Neuer Markt) beschrieben?",
+    "antworten": {
+      "a": "Marktentwicklung",
+      "b": "Produktentwicklung",
+      "c": "Diversifikation",
+      "d": "Marktdurchdringung"
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Neu / Neu = Neues Produkt auf neuem Markt = Diversifikation.",
+    "erklaerung_ausfuehrlich": "Die Diversifikation ist die risikoreichste Strategie, da das Unternehmen weder das Produkt noch den Markt kennt. Es betritt komplettes Neuland.",
+    "beispiel": "Ein Autohersteller (alter Markt) beginnt, Flugzeuge (neues Produkt) zu bauen."
+  },
+  {
+    "id": "u9-var1",
+    "frage": "Welches dieser Beispiele beschreibt eine Diversifikation?",
+    "antworten": {
+      "a": "Eine Bäckerei bietet eine neue Brotsorte an.",
+      "b": "Eine Bäckerei eröffnet eine Filiale in der Nachbarstadt.",
+      "c": "Eine Bäckerei bietet jetzt auch 10-Tages-Kreuzfahrten an.",
+      "d": "Eine Bäckerei macht eine 'Nimm 3, zahl 2'-Aktion."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Diversifikation = Neues Produkt (Kreuzfahrt) für einen neuen Markt (Touristen).",
+    "erklaerung_ausfuehrlich": "(a) ist Produktentwicklung (neu/alt). (b) ist Marktentwicklung (alt/neu). (d) ist Marktdurchdringung (alt/alt). (c) ist klar eine Diversifikation, da Produkt und Markt völlig neu für die Bäckerei sind.",
+    "beispiel": "Dr. Oetker (Nahrungsmittel) steigt in die Schifffahrt (Reederei) ein."
+  },
+  {
+    "id": "u10-var1",
+    "frage": "Ein Unternehmen senkt die Preise für sein Hauptprodukt, um mehr an seine bestehenden Kunden zu verkaufen. Welche Strategie ist das?",
+    "antworten": {
+      "a": "Marktdurchdringung",
+      "b": "Marktentwicklung",
+      "c": "Produktentwicklung",
+      "d": "Diversifikation"
+    },
+    "richtige_antwort": "a",
+    "erklaerung_kurz": "Marktdurchdringung = Mehr vom alten Produkt im alten Markt verkaufen.",
+    "erklaerung_ausfuehrlich": "Das Ziel der Marktdurchdringung ist es, den eigenen Anteil im bestehenden Markt zu erhöhen. Mittel dafür sind z.B. Preissenkungen, mehr Werbung oder Rabattaktionen, um Kunden vom Wettbewerb abzuwerben oder die Kauffrequenz zu erhöhen.",
+    "beispiel": "Loyalty-Programme, Rabattaktionen, Werbung."
+  },
+  {
+    "id": "u11-var1",
+    "frage": "Ein Unternehmen expandiert ins Ausland (Marktentwicklung). Welches Risiko ist dabei typisch, aber KEIN PESTEL-Faktor?",
+    "antworten": {
+      "a": "Neue Gesetze im Zielland (Legal)",
+      "b": "Andere kulturelle Essgewohnheiten (Social)",
+      "c": "Die eigenen Produkte passen nicht zur lokalen Nachfrage.",
+      "d": "Hohe Inflation im Zielland (Economic)"
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "(a), (b) und (d) sind externe PESTEL-Faktoren. (c) ist ein internes Strategierisiko.",
+    "erklaerung_ausfuehrlich": "PESTEL-Faktoren sind externe Risiken (Gesetze, Kultur, Wirtschaft), auf die das Unternehmen reagieren muss. Die (falsche) Annahme, dass das eigene Produkt ohne Anpassung funktioniert, ist ein internes Planungs- oder Strategierisiko.",
+    "beispiel": "Ein Produkt ist im Ausland unbeliebt, obwohl es keine rechtlichen oder wirtschaftlichen Hürden gäbe."
+  },
+  {
+    "id": "u12-var1",
+    "frage": "Eine Brauerei (bekannter Markt) bringt ein neues 'Alkoholfreies Craft Beer' (neues Produkt) auf den Markt. Welche Strategie ist das?",
+    "antworten": {
+      "a": "Marktdurchdringung",
+      "b": "Marktentwicklung",
+      "c": "Produktentwicklung",
+      "d": "Diversifikation"
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Neues Produkt (alkoholfrei) für bestehenden Markt (Biertrinker).",
+    "erklaerung_ausfuehrlich": "Das Unternehmen nutzt seine bestehende Marke und seine bekannten Kunden (Markt), um ihnen eine neue Variante (Produkt) anzubieten. Dies ist eine klassische Produktentwicklung.",
+    "beispiel": "Apple (alter Markt) bringt die Apple Watch (neues Produkt) heraus."
+  },
+  {
+    "id": "u13-var1",
+    "frage": "Welches Verhalten deutet auf eine *negative* oder *destruktive* Unternehmenskultur hin?",
+    "antworten": {
+      "a": "Mitarbeiter teilen ihr Wissen in Workshops.",
+      "b": "Fehler werden offen angesprochen, um daraus zu lernen.",
+      "c": "Abteilungen halten Informationen zurück, um 'unersetzbar' zu sein.",
+      "d": "Das Management lebt die Unternehmenswerte aktiv vor."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Informations-Silos ('Geheimhaltung intern') sind ein Zeichen für Misstrauen und eine schlechte Kultur.",
+    "erklaerung_ausfuehrlich": "Eine konstruktive Kultur basiert auf Vertrauen, Transparenz und Kooperation. Das Zurückhalten von Wissen (c) deutet auf interne Konkurrenz und Misstrauen hin, was dem Unternehmen schadet.",
+    "beispiel": "Abteilung A warnt Abteilung B nicht vor einem Problem, um selbst besser dazustehen."
+  },
+  {
+    "id": "u14-var1",
+    "frage": "Welcher Grundsatz der Kommunikation ist verletzt, wenn das Management nur alle 6 Monate über wichtige Änderungen informiert?",
+    "antworten": {
+      "a": "Klarheit",
+      "b": "Offenheit",
+      "c": "Regelmäßigkeit",
+      "d": "Empathie"
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Gute Kommunikation muss regelmäßig und zeitnah erfolgen, nicht nur sporadisch.",
+    "erklaerung_ausfuehrlich": "Selbst wenn die Information klar (a) und offen (b) ist, führt eine zu geringe Frequenz (Regelmäßigkeit) zu Gerüchten, Unsicherheit und Motivationsverlust bei den Mitarbeitern.",
+    "beispiel": "Wichtige Neuigkeiten sollten sofort und nicht erst im nächsten Quartalsmeeting kommuniziert werden."
+  },
+  {
+    "id": "u15-var1",
+    "frage": "Was passiert, wenn die Rückpfeile (Feedback) in der Unternehmenspyramide fehlen?",
+    "antworten": {
+      "a": "Das Unternehmen wird schneller, da Entscheidungen nur 'Top-Down' getroffen werden.",
+      "b": "Das Management erfährt nicht, ob die Pläne in der Realität funktionieren.",
+      "c": "Die operative Ebene muss die Vision neu definieren.",
+      "d": "Das Unternehmen spart Kosten bei der Planung."
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Ohne Feedback (Bottom-Up) steuert das Management 'blind'.",
+    "erklaerung_ausfuehrlich": "Die Rückpfeile symbolisieren die Rückkopplung von der Umsetzung (Basis) an die Planung (Mitte) und die Richtung (Top). Fehlt dieses Feedback, weiß das Management nicht, ob die Strategie falsch ist oder ob es Probleme bei der Umsetzung gibt.",
+    "beispiel": "Die Basis meldet nicht, dass Kunden ein Produkt hassen. Das Management plant, mehr davon zu produzieren."
+  },
+  {
+    "id": "u16-var1",
+    "frage": "Welche Formulierung ist ein Beispiel für *unklare* Kommunikation?",
+    "antworten": {
+      "a": "Bitte die Kasse bis 17:00 Uhr mit 50€ Wechselgeld auffüllen.",
+      "b": "Wir sollten uns bei Gelegenheit mal um die Kundenzufriedenheit kümmern.",
+      "c": "Jeder Mitarbeiter muss die neue Datenschutzrichtlinie bis Freitag lesen.",
+      "d": "Produkt A muss 10% günstiger sein als Konkurrent B."
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Unklar: Was heißt 'bei Gelegenheit'? Was heißt 'kümmern'?",
+    "erklaerung_ausfuehrlich": "Die Aussage (b) ist vage. Sie enthält keine messbare Aktion (Was tun?) und keine Frist (Wann?). Alle anderen Aussagen sind spezifisch, messbar oder terminiert und daher klar.",
+    "beispiel": "Unklar: 'Mach das mal schöner.' Klar: 'Ändere die Schriftart auf Helvetica 12pt.'"
+  },
+  {
+    "id": "u17-var1",
+    "frage": "Welcher Schritt im PDCA-Zyklus (Plan-Do-Check-Act) wurde vergessen, wenn ein Team einen neuen Prozess einführt, aber nie prüft, ob er funktioniert?",
+    "antworten": {
+      "a": "Plan (Planen)",
+      "b": "Do (Handeln)",
+      "c": "Check (Prüfen)",
+      "d": "Act (Verbessern)"
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Check = Überprüfen der Ergebnisse, Soll-Ist-Vergleich.",
+    "erklaerung_ausfuehrlich": "Das Team hat geplant (Plan) und den Prozess eingeführt (Do). Wenn sie aber nicht messen oder prüfen (Check), ob der neue Prozess besser ist als der alte, können sie auch keine fundierte Entscheidung treffen (Act), ob er beibehalten oder angepasst werden soll.",
+    "beispiel": "Einführung einer neuen Software (Do), aber keine Messung der Zeitersparnis (Check fehlt)."
+  },
+  {
+    "id": "u17-var2",
+    "frage": "Welcher Schritt des PDCA-Zyklus ist 'Act' (Verbessern/Anpassen)?",
+    "antworten": {
+      "a": "Die Datenerhebung, ob das Ziel erreicht wurde.",
+      "b": "Den neuen Prozess als Standard festlegen oder den Plan korrigieren.",
+      "c": "Den ersten Testlauf des neuen Prozesses durchführen.",
+      "d": "Eine Hypothese aufstellen, was verbessert werden soll."
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Act = Das Gelernte (aus Check) anwenden und standardisieren.",
+    "erklaerung_ausfuehrlich": "(d) ist Plan. (c) ist Do. (a) ist Check. Erst im 'Act'-Schritt wird die Konsequenz aus der Prüfung gezogen: War der Test erfolgreich, wird er zum neuen Standard. War er es nicht, wird der Plan angepasst und der Zyklus startet neu.",
+    "beispiel": "Check: 'Der Test war erfolgreich.' Act: 'Wir machen das ab jetzt immer so.'"
+  },
+  {
+    "id": "u18-var1",
+    "frage": "Welche der vier SWOT-Felder beschreiben *interne* Faktoren des Unternehmens?",
+    "antworten": {
+      "a": "Chancen (Opportunities) und Risiken (Threats)",
+      "b": "Stärken (Strengths) und Schwächen (Weaknesses)",
+      "c": "Stärken (Strengths) und Chancen (Opportunities)",
+      "d": "Schwächen (Weaknesses) und Risiken (Threats)"
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "S (Stärken) und W (Schwächen) sind intern. O (Chancen) und T (Risiken) sind extern.",
+    "erklaerung_ausfuehrlich": "Die SWOT-Analyse kombiniert die Innenansicht (Stärken/Schwächen, z.B. gute Mitarbeiter, alte Maschinen) mit der Außenansicht (Chancen/Risiken, z.B. neuer Trend, neue Gesetze).",
+    "beispiel": "Intern: 'Wir sind langsam' (W). Extern: 'Der Markt wächst schnell' (O)."
+  },
+  {
+    "id": "u18-var2",
+    "frage": "Ein 'neues Gesetz, das unser Produkt verbilligt' ist in der SWOT-Analyse ein Beispiel für...?",
+    "antworten": {
+      "a": "Eine Stärke (Strength)",
+      "b": "Eine Schwäche (Weakness)",
+      "c": "Eine Chance (Opportunity)",
+      "d": "Ein Risiko (Threat)"
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Das Gesetz kommt von außen (extern) und ist positiv (Chance).",
+    "erklaerung_ausfuehrlich": "Faktoren, die von außen (Markt, Politik, PESTEL) kommen und dem Unternehmen helfen, sind Chancen. Faktoren von außen, die schaden, sind Risiken. (a) und (b) sind interne Faktoren.",
+    "beispiel": "Chance: Ein neuer Trend begünstigt unser Produkt."
+  },
+  {
+    "id": "u19-var1",
+    "frage": "Welche Einheit in der BCG-Matrix hat einen *hohen* Marktanteil in einem *langsam* wachsenden Markt?",
+    "antworten": {
+      "a": "Star (Stern)",
+      "b": "Cashcow (Melkkuh)",
+      "c": "Question Mark (Fragezeichen)",
+      "d": "Poor Dog (Armer Hund)"
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Cashcows = Hoher Anteil (dominant) in reifem Markt (wenig Wachstum).",
+    "erklaerung_ausfuehrlich": "Stars: Hoch/Hoch. Question Marks: Niedrig/Hoch. Dogs: Niedrig/Niedrig. Cashcows sind etablierte Produkte, die viel Geld 'melken', ohne dass viel investiert werden muss, da der Markt nicht mehr wächst.",
+    "beispiel": "Ein sehr bekanntes Waschmittel, das jeder kennt (hoher Anteil), aber der Markt wächst kaum noch."
+  },
+  {
+    "id": "u19-var2",
+    "frage": "Welche Einheit in der BCG-Matrix hat einen *niedrigen* Marktanteil in einem *schnell* wachsenden Markt?",
+    "antworten": {
+      "a": "Star (Stern)",
+      "b": "Cashcow (Melkkuh)",
+      "c": "Question Mark (Fragezeichen)",
+      "d": "Poor Dog (Armer Hund)"
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Question Mark = Niedriger Anteil, aber hoher Wachstum (Zukunftsmarkt).",
+    "erklaerung_ausfuehrlich": "Question Marks sind die Zukunfts-Wetten. Der Markt wächst schnell (attraktiv), aber der eigene Anteil ist noch klein. Das Unternehmen muss entscheiden: Investieren (um zum Star zu werden) oder aufgeben.",
+    "beispiel": "Ein neues, innovatives Tech-Produkt in einem Hype-Markt."
+  },
+  {
+    "id": "u20-var1",
+    "frage": "Welche dieser Kräfte gehört NICHT zu Porters Five Forces?",
+    "antworten": {
+      "a": "Die Verhandlungsmacht der Lieferanten",
+      "b": "Die Verhandlungsmacht der Kunden",
+      "c": "Die eigenen internen Stärken und Schwächen (SWOT)",
+      "d": "Die Bedrohung durch neue Anbieter"
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Porters Five Forces analysiert nur die EXTERNE Branchenattraktivität.",
+    "erklaerung_ausfuehrlich": "SWOT (c) analysiert interne Faktoren. Porters 5 Forces analysiert die Branche (extern): 1. Lieferantenmacht, 2. Kundenmacht, 3. Bedrohung durch neue Anbieter, 4. Bedrohung durch Substitute (Ersatz), 5. Rivalität unter bestehenden Wettbewerbern.",
+    "beispiel": "SWOT = Innensicht. Porter = Außensicht (Branche)."
+  },
+  {
+    "id": "u20-var2",
+    "frage": "Wenn es nur *einen* einzigen Lieferanten für einen wichtigen Rohstoff gibt, wie beeinflusst das die Branche laut Porter?",
+    "antworten": {
+      "a": "Die Verhandlungsmacht der Lieferanten ist sehr hoch.",
+      "b": "Die Verhandlungsmacht der Kunden ist sehr hoch.",
+      "c": "Die Bedrohung durch Substitute ist sehr hoch.",
+      "d": "Die Rivalität unter Wettbewerbern ist sehr niedrig."
+    },
+    "richtige_antwort": "a",
+    "erklaerung_kurz": "Ein Monopol-Lieferant (hohe Lieferantenmacht) kann die Preise diktieren.",
+    "erklaerung_ausfuehrlich": "Wenn ein Unternehmen von einem einzigen Lieferanten abhängig ist (Monopol), ist die Verhandlungsmacht dieses Lieferanten extrem hoch. Er kann hohe Preise verlangen oder die Qualität senken, was die Attraktivität der gesamten Branche für das Unternehmen mindert.",
+    "beispiel": "Ein Chiphersteller, der als Einziger einen speziellen Chip für alle Handy-Hersteller liefert."
+  }
+]

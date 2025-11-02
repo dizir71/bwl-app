@@ -1,0 +1,491 @@
+[
+  {
+    "id": "u21-var1",
+    "frage": "Eine Fluglinie schafft es, durch extreme Standardisierung und Verzicht auf Service (z.B. Gepäck) immer den billigsten Preis anzubieten. Welche Strategie ist das?",
+    "antworten": {
+      "a": "Kostenführerschaft",
+      "b": "Differenzierung",
+      "c": "Nischenstrategie (Fokus)",
+      "d": "Portfolio-Strategie"
+    },
+    "richtige_antwort": "a",
+    "erklaerung_kurz": "Kostenführerschaft = Billigster Anbieter im Markt durch optimierte Kosten.",
+    "erklaerung_ausfuehrlich": "Die Strategie zielt darauf ab, durch geringere Kosten einen Preisvorteil gegenüber allen Wettbewerbern zu erzielen. Differenzierung (b) wäre das Gegenteil: Besserer Service, um einen höheren Preis zu rechtfertigen.",
+    "beispiel": "Discounter wie Aldi oder Lidl, Billig-Airlines."
+  },
+  {
+    "id": "u21-var2",
+    "frage": "Ein Uhrenhersteller (z.B. Rolex) verkauft seine Produkte zu sehr hohen Preisen, weil die Marke als einzigartig und qualitativ hochwertig gilt. Welche Strategie ist das?",
+    "antworten": {
+      "a": "Kostenführerschaft",
+      "b": "Differenzierung (Qualitätsführerschaft)",
+      "c": "BCG-Matrix",
+      "d": "Marktdurchdringung"
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Differenzierung = Einzigartigkeit (z.B. Marke, Qualität), die einen hohen Preis (Preisprämie) rechtfertigt.",
+    "erklaerung_ausfuehrlich": "Bei der Differenzierung versucht man, sich klar vom Wettbewerb abzuheben, um nicht nur über den Preis konkurrieren zu müssen. Kostenführerschaft (a) wäre das genaue Gegenteil.",
+    "beispiel": "Apple, Miele, Rolex."
+  },
+  {
+    "id": "u22-var1",
+    "frage": "Welche dieser Maßnahmen ist KEIN Beispiel für eine Differenzierungsstrategie?",
+    "antworten": {
+      "a": "Einzigartiges Design (z.B. Apple)",
+      "b": "Besonders schneller Kundenservice",
+      "c": "Die Produktionskosten durch Automatisierung halbieren.",
+      "d": "Verwendung von exklusiven Bio-Zutaten (Qualität)"
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Kosten halbieren ist das Kernziel der Kostenführerschaft, nicht der Differenzierung.",
+    "erklaerung_ausfuehrlich": "Differenzierung zielt auf Einzigartigkeit (a, b, d), um höhere Preise zu erzielen. Kostenführerschaft (c) zielt auf niedrigere Kosten, um niedrigere Preise anbieten zu können.",
+    "beispiel": "Design, Service und Qualität sind Differenzierungsmerkmale."
+  },
+  {
+    "id": "u22-var2",
+    "frage": "Ein Unternehmen verfolgt eine Nischenstrategie (Fokus). Was bedeutet das?",
+    "antworten": {
+      "a": "Es versucht, alle Kunden mit dem billigsten Preis zu bedienen.",
+      "b": "Es konzentriert sich auf ein ganz bestimmtes, kleines Marktsegment.",
+      "c": "Es versucht, alle Produkte in der BCG-Matrix als 'Star' zu positionieren.",
+      "d": "Es nutzt die PESTEL-Analyse, um Risiken zu minimieren."
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Nische = Fokus auf eine spezifische Zielgruppe oder ein spezifisches Produkt.",
+    "erklaerung_ausfuehrlich": "Die Nischenstrategie ist eine Fokussierung. Man versucht nicht, den ganzen Markt zu bedienen (a), sondern nur einen kleinen Teil davon. In dieser Nische kann man dann entweder der Kostenführer oder der Differenzierer sein.",
+    "beispiel": "Ein Händler, der sich nur auf Zubehör für Linkshänder spezialisiert hat."
+  },
+  {
+    "id": "u23-var1",
+    "frage": "Ein Produkt ist 'Star' in der BCG-Matrix. Welche Entscheidung ist typisch?",
+    "antworten": {
+      "a": "Ausschlachten (Melken), um Geld für andere Produkte zu bekommen.",
+      "b": "Sofort aus dem Markt nehmen (Desinvestition).",
+      "c": "Stark investieren, um den hohen Marktanteil zu halten oder auszubauen.",
+      "d": "Abwarten und nichts tun."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Stars (Hoch/Hoch) müssen investiert werden, um ihre dominante Position im Wachstumsmarkt zu sichern.",
+    "erklaerung_ausfuehrlich": "Stars sind die Gewinner von morgen. Sie brauchen Investitionen (z.B. in Marketing, Produktion), um mit dem hohen Marktwachstum mitzuhalten und Konkurrenten abzuwehren. (a) wäre die Strategie für Cashcows.",
+    "beispiel": "Investitionsstrategie, um Marktanteil zu halten/auszubauen."
+  },
+  {
+    "id": "u23-var2",
+    "frage": "Ein Produkt ist 'Poor Dog' in der BCG-Matrix. Welche Entscheidung ist typisch?",
+    "antworten": {
+      "a": "Stark investieren, um ein Star zu werden.",
+      "b": "Ausschlachten (Melken) und den Preis erhöhen.",
+      "c": "Selektiv prüfen, ob es Synergien gibt, ansonsten aussteigen (Desinvestition).",
+      "d": "Es als Cashcow für die Zukunft behandeln."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Dogs (Niedrig/Niedrig) binden Ressourcen und sollten meist aufgegeben werden.",
+    "erklaerung_ausfuehrlich": "Da Marktanteil und Marktwachstum niedrig sind, ist die Zukunftsperspektive schlecht. Man prüft, ob das Produkt strategisch wichtig ist (z.B. für das Image). Wenn nicht, wird es liquidiert (Desinvestition), um Ressourcen freizusetzen.",
+    "beispiel": "Desinvestitions- oder Abschöpfungsstrategie."
+  },
+  {
+    "id": "u24-var1",
+    "frage": "Welche zwei SMART-Komponenten fehlen primär im Ziel 'Wir müssen besser werden'?",
+    "antworten": {
+      "a": "Attraktiv (A) und Realistisch (R)",
+      "b": "Spezifisch (S) und Messbar (M)",
+      "c": "Realistisch (R) und Terminiert (T)",
+      "d": "Messbar (M) und Attraktiv (A)"
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Was heißt 'besser' (nicht spezifisch) und woran misst man es (nicht messbar)?",
+    "erklaerung_ausfuehrlich": "Das Ziel ist völlig unklar. Es ist weder spezifisch (In welchem Bereich? Kundenservice? Produktion?), noch messbar (Woran wird 'besser' festgemacht? Fehlerquote? Note?). (T) fehlt auch, aber (S) und (M) sind die Hauptprobleme.",
+    "beispiel": "SMART wäre: 'Reduzierung der Kundenbeschwerden (S) um 10% (M) ...'"
+  },
+  {
+    "id": "u25-var1",
+    "frage": "Welche Kennzahl misst die *Effizienz* von Werbung (z.B. wie viele Klicks zu Käufern werden), aber nicht die *Menge*?",
+    "antworten": {
+      "a": "Stückzahl pro Woche",
+      "b": "Conversion-Rate",
+      "c": "Markenbekanntheit",
+      "d": "Umsatz pro Tag"
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Die Conversion-Rate (Umwandlungsrate) misst die Effizienz (z.B. 100 Besucher → 5 Käufer = 5% CR).",
+    "erklaerung_ausfuehrlich": "(a) und (d) messen die absolute Menge oder den Wert. (b) misst die relative Effizienz einer Maßnahme. (c) misst die Bekanntheit, aber nicht den direkten Absatz.",
+    "beispiel": "Eine hohe Conversion-Rate bedeutet, dass die Werbung effizient ist."
+  },
+  {
+    "id": "u26-var1",
+    "frage": "Ein Ziel 'Umsatzsteigerung um 500% in einer Woche' scheitert in der SMART-Analyse wahrscheinlich an welchem Punkt?",
+    "antworten": {
+      "a": "S (Spezifisch)",
+      "b": "M (Messbar)",
+      "c": "R (Realistisch)",
+      "d": "T (Terminiert)"
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Das Ziel ist zwar S, M und T, aber höchstwahrscheinlich nicht realistisch (machbar).",
+    "erklaerung_ausfuehrlich": "Ein Ziel muss auch erreichbar (Achievable) und realistisch (Relevant/Realistic) sein. Ein Ziel, das die Ressourcen und Möglichkeiten des Unternehmens völlig übersteigt, demotiviert und ist eine schlechte Planung.",
+    "beispiel": "Ein einzelner Bäcker kann nicht realistischerweise 1 Million Brote an einem Tag backen."
+  },
+  {
+    "id": "u27-var1",
+    "frage": "Was ist ein Beispiel für ein 'Objective' (O) in der OKR-Methode?",
+    "antworten": {
+      "a": "Steigerung der Conversion-Rate von 3% auf 5%.",
+      "b": "Durchführung von 10 Kundengesprächen.",
+      "c": "Ein unvergessliches Kundenerlebnis auf unserer Website schaffen.",
+      "d": "Den Umsatz um 10.000€ steigern."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Objectives (O) sind qualitative, inspirierende Ziele (das 'Was/Warum').",
+    "erklaerung_ausfuehrlich": "Objectives (O) in OKR beschreiben einen inspirierenden Zustand. Key Results (KR) sind messbare Ergebnisse, die beweisen, dass das Objective erreicht wurde. (a), (b) und (d) sind messbare Key Results, die auf das Objective (c) einzahlen könnten.",
+    "beispiel": "O: 'Unsere Kunden lieben uns.' KR: 'Net Promoter Score (NPS) auf 50 steigern.'"
+  },
+  {
+    "id": "u28-var1",
+    "frage": "Ein Ziel lautet: 'Steigerung der Markenbekanntheit'. Wie kann dieses Ziel messbar (M) gemacht werden?",
+    "antworten": {
+      "a": "Indem man den Mitarbeitern mehr Gehalt zahlt (A).",
+      "b": "Indem man eine Frist setzt, z.B. 'bis Jahresende' (T).",
+      "c": "Indem man eine Kennzahl definiert, z.B. 'gestützte Umfragen' oder 'Google-Suchanfragen' (M).",
+      "d": "Indem man das Ziel kleiner macht (R)."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Messbarkeit erfordert eine klare Kennzahl (Metrik), wie das Ziel gemessen wird.",
+    "erklaerung_ausfuehrlich": "Ein Ziel wird messbar, indem man definiert, WIE es gemessen wird. 'Markenbekanntheit' ist vage. 'Steigerung der Google-Suchanfragen nach unserer Marke um 20%' ist messbar.",
+    "beispiel": "Messbar = Eine Zahl oder ein klarer Ja/Nein-Indikator."
+  },
+  {
+    "id": "u29-var1",
+    "frage": "Warum wird der PDCA-Zyklus auch 'Deming-Kreis' genannt?",
+    "antworten": {
+      "a": "Weil er in der Stadt Deming erfunden wurde.",
+      "b": "Weil W. Edwards Deming ihn in Japan populär gemacht hat.",
+      "c": "Weil er nur für 'Deming-zertifizierte' Betriebe gilt.",
+      "d": "Weil er vier Schritte hat (D-E-M-I-N-G)."
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "W. Edwards Deming war ein US-Statistiker, der maßgeblich zur Qualitätsverbesserung in Japan beitrug.",
+    "erklaerung_ausfuehrlich": "Der Zyklus (Plan-Do-Check-Act) wurde von Deming (basierend auf Ideen von Shewhart) als Grundlage für den Kontinuierlichen Verbesserungsprozess (KVP) gelehrt und ist ein Kernstück des modernen Qualitätsmanagements.",
+    "beispiel": "Deming gilt als einer der Väter des japanischen 'Wirtschaftswunders' nach 1950."
+  },
+  {
+    "id": "u30-var1",
+    "frage": "Was ist der Unterschied zwischen 'Do' und 'Check' im PDCA-Zyklus?",
+    "antworten": {
+      "a": "Do = Den Plan erstellen, Check = Den Plan ausführen.",
+      "b": "Do = Die Verbesserung testen/ausführen, Check = Die Ergebnisse messen.",
+      "c": "Do = Die Ergebnisse messen, Check = Den Standard anpassen.",
+      "d": "Do = Den Plan korrigieren, Check = Die Daten sammeln."
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "'Do' ist die Aktion (der Test). 'Check' ist die Messung (das Ergebnis).",
+    "erklaerung_ausfuehrlich": "Im 'Do'-Schritt wird die Hypothese aus dem 'Plan'-Schritt umgesetzt (oft als kleiner Test). Im 'Check'-Schritt werden die Daten dieses Tests analysiert (Soll-Ist-Vergleich), um im 'Act'-Schritt eine Entscheidung zu treffen.",
+    "beispiel": "Do: Eine neue Rezeptur für einen Tag testen. Check: Verkaufszahlen und Kundenfeedback dieses Tages auswerten."
+  },
+  {
+    "id": "u31-var1",
+    "frage": "Was passiert im 'Act'-Schritt des PDCA-Zyklus, wenn der 'Check'-Schritt zeigt, dass der Test (Do) *erfolgreich* war?",
+    "antworten": {
+      "a": "Man geht zurück zum 'Plan'-Schritt und verwirft die Idee.",
+      "b": "Der neue Prozess wird zum Standard erklärt und für alle ausgerollt.",
+      "c": "Man führt den Test (Do) einfach noch einmal durch.",
+      "d": "Man meldet das Ergebnis (Check) an das Management."
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Act = Erfolgreiche Tests werden zum neuen Standard (Standardisierung).",
+    "erklaerung_ausfuehrlich": "Act (Anpassen/Handeln) ist die Konsequenz aus Check. War der Test erfolgreich, wird der neue, bessere Prozess als Standard eingeführt. War er nicht erfolgreich, wird der Plan angepasst (zurück zu 'P').",
+    "beispiel": "Die neue Rezeptur (Do) war besser (Check) → Sie wird die Standardrezeptur (Act)."
+  },
+  {
+    "id": "u32-var1",
+    "frage": "Welcher dieser KPIs (Key Performance Indicators) ist ein *Finanz*-Indikator?",
+    "antworten": {
+      "a": "Kundenzufriedenheit (Skala 1-10)",
+      "b": "Durchlaufzeit pro Bestellung",
+      "c": "Gewinnmarge (Profit Margin)",
+      "d": "Krankenstand der Mitarbeiter"
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Finanz-KPIs messen den Erfolg direkt in Geldeinheiten (z.B. Gewinn, Umsatz, Kosten).",
+    "erklaerung_ausfuehrlich": "KPIs messen die Leistung. (a) misst Kundensicht, (b) misst Prozess-Effizienz, (d) misst Mitarbeiter-Gesundheit. (c) misst direkt den finanziellen Erfolg (Profitabilität).",
+    "beispiel": "Weitere Finanz-KPIs: Umsatz, EBIT, Cashflow."
+  },
+  {
+    "id": "u32-var2",
+    "frage": "Ein Callcenter misst die 'Anzahl der Anrufe pro Stunde' und die 'Kundenzufriedenheit am Ende des Anrufs'. Welches Problem könnte hier auftreten?",
+    "antworten": {
+      "a": "Ein Zielkonflikt (Zielkonkurrenz)",
+      "b": "Eine Zielharmonie (Zielkomplementarität)",
+      "c": "Eine Zielneutralität",
+      "d": "Ein Verstoß gegen PESTEL"
+    },
+    "richtige_antwort": "a",
+    "erklaerung_kurz": "Wer schnell arbeiten muss (viele Anrufe), ist oft unfreundlich (schlechte Zufriedenheit).",
+    "erklaerung_ausfuehrlich": "Dies ist ein klassischer Zielkonflikt. Wenn Mitarbeiter darauf getrimmt werden, möglichst viele Anrufe (Effizienz-KPI) zu schaffen, leidet die Zeit für den einzelnen Kunden und damit die Qualität (Zufriedenheits-KPI).",
+    "beispiel": "Qualität vs. Quantität."
+  },
+  {
+    "id": "u33-var1",
+    "frage": "Was ist eine typische Maßnahme des *langfristigen*, strategischen Qualitätsmanagements (z.B. TQM - Total Quality Management)?",
+    "antworten": {
+      "a": "Eine Checkliste für die Endkontrolle erstellen.",
+      "b": "Eine fehlerhafte Charge aussortieren.",
+      "c": "Eine Kultur der kontinuierlichen Verbesserung (KVP) im ganzen Unternehmen verankern.",
+      "d": "Eine Arbeitsanweisung visualisieren."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "(a), (b) und (d) sind kurzfristige, operative Maßnahmen. (c) ist eine langfristige, kulturelle (strategische) Maßnahme.",
+    "erklaerung_ausfuehrlich": "Operative Qualitätssicherung (a,b,d) behebt Fehler oder versucht, sie kurzfristig zu vermeiden. Strategisches Qualitätsmanagement (c) will die Einstellung (Mindset) aller Mitarbeiter so ändern, dass Qualität und Verbesserung zur täglichen Aufgabe werden.",
+    "beispiel": "Operativ: Fehler finden. Strategisch: Fehlerursachen für immer beseitigen."
+  },
+  {
+    "id": "u34-var1",
+    "frage": "Die Verhandlungsmacht der Lieferanten (Porter) ist typischerweise *niedrig*, wenn...",
+    "antworten": {
+      "a": "...es nur einen einzigen Spezial-Lieferanten gibt.",
+      "b": "...die Umstellung auf einen anderen Lieferanten sehr teuer ist.",
+      "c": "...es viele alternative Lieferanten mit standardisierten Produkten gibt.",
+      "d": "...der Lieferant droht, selbst in den Markt einzutreten (Vorwärtsintegration)."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Wenn es viele Alternativen gibt (Standardprodukt), ist die Macht des Lieferanten gering.",
+    "erklaerung_ausfuehrlich": "(a), (b) und (d) sind alles Faktoren, die die Macht des Lieferanten massiv erhöhen. (c) ist das Gegenteil: Wenn ein Rohstoff (z.B. Standard-Schrauben) von 50 Anbietern gekauft werden kann, hat der einzelne Lieferant keine Macht und muss gute Preise anbieten.",
+    "beispiel": "Niedrige Lieferantenmacht: Standard-Büromaterial. Hohe Lieferantenmacht: Spezial-Chip von Intel."
+  },
+  {
+    "id": "u35-var1",
+    "frage": "Was ist ein 'Substitut' (Ersatzprodukt) für eine Taxifahrt?",
+    "antworten": {
+      "a": "Eine andere Taxi-Firma.",
+      "b": "Ein E-Scooter, der Bus oder das eigene Fahrrad.",
+      "c": "Der Taxifahrer.",
+      "d": "Das Benzin für das Taxi."
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Substitute befriedigen das gleiche Grundbedürfnis (Transport von A nach B) auf eine andere Weise.",
+    "erklaerung_ausfuehrlich": "(a) ist ein direkter Wettbewerber (gleiches Produkt). (c) und (d) sind Ressourcen. (b) sind echte Substitute: Sie lösen dasselbe 'Transportproblem', sind aber technologisch anders (E-Scooter, Bus, Fahrrad).",
+    "beispiel": "Substitut für Kino: Netflix. Substitut für Butter: Margarine."
+  },
+  {
+    "id": "u36-var1",
+    "frage": "Welcher PESTEL-Faktor analysiert die Zinsentwicklung und die Arbeitslosenquote?",
+    "antworten": {
+      "a": "P (Politisch)",
+      "b": "E (Wirtschaftlich / Economic)",
+      "c": "S (Sozial)",
+      "d": "L (Rechtlich / Legal)"
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Zinsen und Arbeitslosigkeit sind zentrale makroökonomische (wirtschaftliche) Faktoren.",
+    "erklaerung_ausfuehrlich": "Der Faktor E (Economic) betrachtet das wirtschaftliche Umfeld. Hohe Zinsen machen Kredite teuer, hohe Arbeitslosigkeit senkt die Kaufkraft.",
+    "beispiel": "Wirtschaftsfaktoren: Inflation, Zinsen, BIP-Wachstum, Arbeitslosenquote."
+  },
+  {
+    "id": "u37-var1",
+    "frage": "Der demografische Wandel (Überalterung der Gesellschaft) ist ein Beispiel für welchen PESTEL-Faktor?",
+    "antworten": {
+      "a": "S (Sozial)",
+      "b": "P (Politisch)",
+      "c": "E (Ökologisch / Environmental)",
+      "d": "T (Technologisch)"
+    },
+    "richtige_antwort": "a",
+    "erklaerung_kurz": "Demografie (Altersstruktur) ist ein Kernaspekt des sozio-kulturellen Umfelds.",
+    "erklaerung_ausfuehrlich": "Der S-Faktor (Sozial) analysiert Trends in der Gesellschaft, dazu gehören Werte (z.B. Veganismus), Lebensstile (z.B. Home-Office) und die Demografie (Altersaufbau, Bevölkerungswachstum).",
+    "beispiel": "Eine alternde Gesellschaft (S) steigert die Nachfrage nach Gesundheitsprodukten."
+  },
+  {
+    "id": "u38-var1",
+    "frage": "Neue Gesetze zur CO2-Besteuerung und Recycling-Quoten fallen unter welchen PESTEL-Faktor?",
+    "antworten": {
+      "a": "E (Wirtschaftlich / Economic)",
+      "b": "T (Technologisch)",
+      "c": "E (Ökologisch / Environmental) oder L (Legal)",
+      "d": "S (Sozial)"
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Umweltgesetze sind eine Überschneidung von Ökologie (Thema) und Recht (Form).",
+    "erklaerung_ausfuehrlich": "In der PESTEL-Analyse sind die Faktoren oft verknüpft. Neue Umweltgesetze (z.B. CO2-Steuer) sind rechtliche (L) Vorgaben, die sich auf ökologische (E) Aspekte beziehen. Beide Zuordnungen sind gängig.",
+    "beispiel": "Strengere Abgasnormen (L/E) zwingen Autohersteller zu Investitionen (T)."
+  },
+  {
+    "id": "u39-var1",
+    "frage": "Was ist der Hauptzweck einer 'Cashcow' im BCG-Portfolio?",
+    "antworten": {
+      "a": "Sie soll schnellstmöglich verkauft werden (Desinvestition).",
+      "b": "Sie soll durch hohe Investitionen zum 'Star' gemacht werden.",
+      "c": "Sie soll Gewinne (Cashflow) generieren, um 'Stars' und 'Question Marks' zu finanzieren.",
+      "d": "Sie soll den Marktanteil im Wachstumsmarkt sichern."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Eine Cashcow (hoher Anteil, geringes Wachstum) wird 'gemolken', um Geld für Investitionen in neue Bereiche zu haben.",
+    "erklaerung_ausfuehrlich": "Da der Markt nicht mehr wächst (reif/gesättigt), sind keine hohen Investitionen mehr nötig. Die starke Marktposition (hoher Anteil) sorgt aber für stabile, hohe Einnahmen. Dieser Überschuss wird genutzt, um die investitionshungrigen Stars und Question Marks zu finanzieren.",
+    "beispiel": "Die Gewinne aus dem 'VW Golf' (Cashcow) finanzieren die Entwicklung neuer E-Autos (Question Marks/Stars)."
+  },
+  {
+    "id": "u40-var1",
+    "frage": "Was passiert typischerweise mit einem 'Star' (BCG-Matrix), wenn der Markt aufhört zu wachsen (Marktreife)?",
+    "antworten": {
+      "a": "Er wird automatisch zu einem 'Poor Dog'.",
+      "b": "Er wird zu einem 'Question Mark'.",
+      "c": "Wenn er seinen hohen Marktanteil halten konnte, wird er zur 'Cashcow'.",
+      "d": "Er muss sofort verkauft werden."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Der 'Lebenszyklus' ist oft: Question Mark → Star → Cashcow.",
+    "erklaerung_ausfuehrlich": "Ein Star (Hoch/Hoch) ist in einem Wachstumsmarkt. Wenn dieses Marktwachstum stagniert (Markt wird reif), wechselt der Star vom Quadranten 'hohes Wachstum' zu 'niedriges Wachstum'. Hat er seinen hohen Marktanteil gehalten, ist er nun im Quadranten 'Hoch/Niedrig' – und das ist die Definition einer Cashcow.",
+    "beispiel": "Das iPhone war lange ein Star, heute ist es eher die Cashcow von Apple."
+  },
+  {
+    "id": "u41-var1",
+    "frage": "Unter welcher Bedingung könnte es sinnvoll sein, einen 'Poor Dog' (niedriger Anteil, niedriges Wachstum) *nicht* sofort zu verkaufen?",
+    "antworten": {
+      "a": "Wenn er einen sehr hohen negativen Deckungsbeitrag hat.",
+      "b": "Wenn strategisch wichtige Kunden dieses Produkt unbedingt im Sortiment erwarten (Kopplungs-Effekt).",
+      "c": "Wenn man hofft, dass der Markt doch wieder stark wächst.",
+      "d": "Wenn man ihn durch Investition zum Star machen kann."
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Manchmal müssen 'Dogs' aus strategischen Gründen (z.B. Vollsortiment, Synergien) behalten werden.",
+    "erklaerung_ausfuehrlich": "Obwohl ein Dog oft Geld verliert, kann er strategisch wichtig sein. Wenn z.B. ein Großkunde (der viel Cashcow-Produkte kauft) auch dieses Nischenprodukt (Dog) benötigt, behält man es, um den Kunden nicht zu verlieren.",
+    "beispiel": "Ein Supermarkt behält teure Spezial-Gewürze (Dog), damit Kunden nicht zur Konkurrenz gehen."
+  },
+  {
+    "id": "u42-var1",
+    "frage": "Welche zwei Achsen (Dimensionen) verwendet die BCG-Matrix zur Analyse?",
+    "antworten": {
+      "a": "Interne Stärken und Externe Chancen (SWOT)",
+      "b": "Relativer Marktanteil und Marktwachstum",
+      "c": "Kostenführerschaft und Differenzierung",
+      "d": "Preis und Menge (Nachfragekurve)"
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "BCG = Relativer Marktanteil (X-Achse, intern) vs. Marktwachstum (Y-Achse, extern).",
+    "erklaerung_ausfuehrlich": "Die Matrix positioniert Produkte basierend auf ihrer internen Stärke (Relativer Marktanteil im Vergleich zum stärksten Wettbewerber) und der externen Attraktivität (Marktwachstum).",
+    "beispiel": "Star = Hoher Anteil, Hohes Wachstum."
+  },
+  {
+    "id": "u43-var1",
+    "frage": "Der 'Grundkreislauf' (Geld → Ware → Geld) zeigt, dass Einnahmen benötigt werden, um Kosten zu decken. Wie nennt man die Kosten, die für Löhne und Material anfallen?",
+    "antworten": {
+      "a": "Investitionskosten",
+      "b": "Betriebskosten (operative Kosten)",
+      "c": "Chancen-Kosten (Opportunitätskosten)",
+      "d": "Marketingkosten"
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Löhne und Material sind typische Betriebskosten, die für die tägliche Leistungserstellung anfallen.",
+    "erklaerung_ausfuehrlich": "Der Geldkreislauf zeigt, dass Einnahmen (Umsatz) die laufenden Kosten (Betriebskosten wie Löhne, Miete, Material) decken müssen. Was übrig bleibt (Gewinn), kann reinvestiert werden.",
+    "beispiel": "Die Einnahmen aus dem Brotverkauf (Kreislauf) zahlen das Mehl und den Bäcker (Betriebskosten)."
+  },
+  {
+    "id": "u45-var1",
+    "frage": "Die Verhandlungsmacht der KÄUFER (Kunden) ist laut Porter besonders *hoch*, wenn...",
+    "antworten": {
+      "a": "...das Produkt ein einzigartiges Design hat und sehr beliebt ist.",
+      "b": "...die Kunden hohe Wechselkosten hätten (z.B. teure Umschulung).",
+      "c": "...es viele Anbieter gibt und das Produkt ein Standard (austauschbar) ist.",
+      "d": "...es nur wenige Lieferanten für den Rohstoff gibt."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Wenn das Produkt austauschbar ist (Standard), kann der Kunde leicht wechseln und Preise drücken.",
+    "erklaerung_ausfuehrlich": "(a) und (b) senken die Käufermacht, da der Kunde abhängig ist (Differenzierung, Lock-in). (d) betrifft die Lieferantenmacht. (c) stärkt den Kunden: Wenn alle Schrauben gleich sind, kauft er beim billigsten Anbieter.",
+    "beispiel": "Hohe Käufermacht: Standard-Milch im Supermarkt. Niedrige Käufermacht: Spezifische Ersatzteile für ein Apple iPhone."
+  },
+  {
+    "id": "u46-var1",
+    "frage": "Was *senkt* typischerweise die Rivalität (Konkurrenzintensität) in einer Branche?",
+    "antworten": {
+      "a": "Die Branche wächst nur noch sehr langsam oder schrumpft.",
+      "b": "Es gibt sehr viele, ähnlich starke Wettbewerber.",
+      "c": "Die Produkte sind stark differenziert und es herrscht hohe Markentreue.",
+      "d": "Die Austrittsbarrieren sind sehr hoch (z.B. teure Spezialmaschinen)."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "Wenn Kunden markentreu sind (Differenzierung), ist der direkte Preiskampf (Rivalität) geringer.",
+    "erklaerung_ausfuehrlich": "(a), (b) und (d) erhöhen die Rivalität massiv, da alle um die gleichen Kunden kämpfen (Verdrängungswettbewerb). (c) senkt sie: Wenn Apple-Kunden nur Apple wollen und Samsung-Kunden nur Samsung, ist die direkte Rivalität um diese Kunden gering.",
+    "beispiel": "Hohe Rivalität: Mobilfunktarife. Niedrige Rivalität: Luxus-Uhrenmarkt."
+  },
+  {
+    "id": "u47-var1",
+    "frage": "Warum ist die Komponente 'A' (Attraktiv/Akzeptiert) bei der Zielsetzung (SMART) wichtig?",
+    "antworten": {
+      "a": "Weil Ziele immer von der Regierung (extern) akzeptiert werden müssen.",
+      "b": "Weil Ziele, die als unfair oder unerreichbar gelten, die Mitarbeiter demotivieren.",
+      "c": "Weil es sicherstellt, dass das Ziel messbar (M) ist.",
+      "d": "Weil es die Frist (T) festlegt."
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Ziele müssen motivierend (attraktiv) und fair (akzeptiert) sein, damit sie verfolgt werden.",
+    "erklaerung_ausfuehrlich": "Ein Ziel kann S, M, R, T sein, aber wenn der Mitarbeiter, der es umsetzen soll, es als unfair oder sinnlos (nicht attraktiv) empfindet, wird er es boykottieren oder nur Dienst nach Vorschrift machen.",
+    "beispiel": "Ein unrealistisch hohes Verkaufsziel (nicht R/A) führt zu Frustration statt zu Motivation."
+  },
+  {
+    "id": "u48-var1",
+    "frage": "Was ist der Unterschied zwischen 'Spezifisch' (S) und 'Messbar' (M) in SMART?",
+    "antworten": {
+      "a": "Spezifisch sagt 'Bis wann?', Messbar sagt 'Wie viel?'.",
+      "b": "Spezifisch sagt 'Was genau?', Messbar sagt 'Woran gemessen?'.",
+      "c": "Spezifisch sagt 'Wer?', Messbar sagt 'Warum?'.",
+      "d": "Es gibt keinen Unterschied, beides meint das Gleiche."
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "S = Was (Inhalt). M = Wie viel (Kennzahl).",
+    "erklaerung_ausfuehrlich": "Ein Ziel muss erst spezifisch (Was?) definiert werden, bevor es messbar (Wie viel?) gemacht werden kann. 'S' ist der Inhalt, 'M' ist die Maßeinheit.",
+    "beispiel": "S: 'Wir wollen die Kundenzufriedenheit steigern.' M: '...gemessen am NPS (Kennzahl) auf einen Wert von 50 (Menge).'"
+  },
+  {
+    "id": "u49-var1",
+    "frage": "Ein 'hoher Schuldenstand' eines Unternehmens wird in der SWOT-Analyse wo eingeordnet?",
+    "antworten": {
+      "a": "Als Stärke (Strength)",
+      "b": "Als Schwäche (Weakness)",
+      "c": "Als Chance (Opportunity)",
+      "d": "Als Risiko (Threat)"
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Ein hoher Schuldenstand ist ein interner Faktor (im Unternehmen) und er ist negativ (Schwäche).",
+    "erklaerung_ausfuehrlich": "Schwächen sind interne Faktoren, die das Unternehmen im Wettbewerb behindern. Hohe Schulden schränken die Handlungsfähigkeit (Investitionen) ein und machen das Unternehmen anfällig für Krisen. (d) Risiko wäre ein externer Faktor (z.B. steigende Zinsen)."
+  },
+  {
+    "id": "u49-var2",
+    "frage": "Eine 'Stärke-Chancen-Kombination' (S-O) in der SWOT-Analyse bedeutet:",
+    "antworten": {
+      "a": "Man nutzt eine externe Chance, um eine interne Schwäche auszugleichen.",
+      "b": "Man nutzt eine interne Stärke, um ein externes Risiko abzuwehren.",
+      "c": "Man nutzt eine interne Stärke, um eine externe Chance bestmöglich zu nutzen.",
+      "d": "Man muss eine interne Schwäche abbauen, um einem externen Risiko zu entgehen."
+    },
+    "richtige_antwort": "c",
+    "erklaerung_kurz": "S-O-Strategie (Matching) = Interne Stärke trifft auf externe Chance.",
+    "erklaerung_ausfuehrlich": "Dies ist die 'Idealstrategie'. Man schaut: Was können wir (S) besonders gut, das zu einem neuen Trend (O) passt? (a) wäre W-O (Aufholen). (b) wäre S-T (Absichern). (d) wäre W-T (Verteidigen/Rückzug).",
+    "beispiel": "S (Wir haben die besten Ingenieure) trifft O (Der Markt für E-Autos wächst) → S-O: Wir bauen das beste E-Auto."
+  },
+  {
+    "id": "u50-var1",
+    "frage": "Welche zwei Felder der SWOT-Analyse werden typischerweise durch die PESTEL-Analyse (Umfeld) gespeist?",
+    "antworten": {
+      "a": "Stärken (S) und Schwächen (W)",
+      "b": "Chancen (O) und Risiken (T)",
+      "c": "Stärken (S) und Risiken (T)",
+      "d": "Schwächen (W) und Chancen (O)"
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "PESTEL (extern) liefert Input für die externen Felder der SWOT (Chancen & Risiken).",
+    "erklaerung_ausfuehrlich": "Die PESTEL-Analyse scannt das externe Umfeld (Politik, Wirtschaft etc.). Die Ergebnisse dieses Scans sind die Chancen (positive Trends) und Risiken (negative Trends), die dann in die SWOT-Matrix einfließen.",
+    "beispiel": "PESTEL findet 'Trend zu Vegan' (Sozial) → Dies wird als 'Chance' (O) in der SWOT notiert."
+  },
+  {
+    "id": "u50-var2",
+    "frage": "Eine 'Five Forces'-Analyse (Porter) hilft einem Unternehmen zu verstehen,...",
+    "antworten": {
+      "a": "...wie gut die eigenen Mitarbeiter im Vergleich zur Konkurrenz sind.",
+      "b": "...wie attraktiv (profitabel) die Branche ist, in der man tätig ist.",
+      "c": "...welche Ziele (Objectives) und Key Results (KR) es setzen sollte.",
+      "d": "...welche Produkte 'Stars' oder 'Dogs' sind (BCG-Matrix)."
+    },
+    "richtige_antwort": "b",
+    "erklaerung_kurz": "Die 5 Kräfte (Kunden, Lieferanten, Wettbewerb etc.) bestimmen die durchschnittliche Profitabilität einer Branche.",
+    "erklaerung_ausfuehrlich": "Porter analysiert die Struktur einer Branche. Sind alle 5 Kräfte sehr stark (z.B. hohe Kundenmacht, hohe Rivalität), ist es für niemanden in der Branche leicht, Geld zu verdienen (niedrige Attraktivität).",
+    "beispiel": "Die Branchenattraktivität für 'Standard-Airlines' ist wegen hoher Rivalität und Kundenmacht (hohe Kräfte) eher gering."
+  }
+]
